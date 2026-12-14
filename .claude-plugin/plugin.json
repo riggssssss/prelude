@@ -1,0 +1,10 @@
+{
+  "name": "prelude",
+  "description": "Product-designer visual system for apps: define, enforce, review and document typography, color, spacing, shape, grid and motion.",
+  "version": "0.1.0",
+  "author": { "name": "riggssssss", "url": "https://github.com/riggssssss" },
+  "homepage": "https://github.com/riggssssss/prelude",
+  "repository": "https://github.com/riggssssss/prelude",
+  "keywords": ["design-system", "design-tokens", "ui", "typography", "color", "motion", "fibonacci"],
+  "skills": ["./"]
+}

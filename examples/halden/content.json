@@ -1,0 +1,416 @@
+{
+ "title": "Halden",
+ "subtitle": "Design system",
+ "version": "v1.0.0",
+ "date": "2026-12-14",
+ "lang": "en",
+ "fonts": {
+  "sans": "Hanken Grotesk",
+  "mono": "JetBrains Mono",
+  "import": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono&display=block"
+ },
+ "sample": "Read slowly, remember more.",
+ "pages": [
+  {
+   "title": "Color",
+   "intro": "One hue, Fibonacci saturation and brightness. Every text pair measured against WCAG.",
+   "cards": [
+    {
+     "type": "palette",
+     "label": "Palette",
+     "note": "HSB 24° · S/B from Fibonacci",
+     "colors": [
+      {
+       "name": "Ink",
+       "hex": "#070402",
+       "token": "color-ink",
+       "weight": 1.6
+      },
+      {
+       "name": "Text",
+       "hex": "#8C410F",
+       "token": "color-text"
+      },
+      {
+       "name": "Primary",
+       "hex": "#E39866",
+       "token": "color-primary",
+       "weight": 1.3
+      },
+      {
+       "name": "Accent",
+       "hex": "#66E3BC",
+       "token": "color-accent"
+      },
+      {
+       "name": "Surface",
+       "hex": "#F5ECE7",
+       "token": "color-surface"
+      },
+      {
+       "name": "Background",
+       "hex": "#F7F3F0",
+       "token": "color-bg",
+       "weight": 1.3
+      }
+     ]
+    },
+    {
+     "type": "contrast",
+     "label": "Contrast",
+     "span": "half",
+     "pairs": [
+      {
+       "name": "Text / Background",
+       "fg": "#8C410F",
+       "bg": "#F7F3F0"
+      },
+      {
+       "name": "Muted / Background",
+       "fg": "#5B544F",
+       "bg": "#FEFBF9"
+      },
+      {
+       "name": "Primary / Background",
+       "fg": "#E39866",
+       "bg": "#F7F3F0"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "label": "Usage",
+     "span": "half",
+     "title": "Color carries meaning, not decoration",
+     "do": [
+      "Text color for reading, ink for titles",
+      "Primary for one action per view"
+     ],
+     "dont": [
+      "Primary as text: 2.1:1 fails AA",
+      "A second accent hue"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Typography",
+   "intro": "Double-stranded scale 13/16 × φ. Line height is the next step of the scale.",
+   "cards": [
+    {
+     "type": "fonts",
+     "label": "Family",
+     "span": "third",
+     "items": [
+      {
+       "family": "Hanken Grotesk",
+       "role": "Titles, text and interface",
+       "note": "Regular 400 · Medium 500 · OFL",
+       "weights": [
+        400,
+        500
+       ]
+      }
+     ]
+    },
+    {
+     "type": "type-scale",
+     "label": "Scale",
+     "span": "twothirds",
+     "rows": [
+      {
+       "role": "display",
+       "size": 68,
+       "lh": 89,
+       "token": "font-size-display",
+       "weight": 500
+      },
+      {
+       "role": "title-1",
+       "size": 42,
+       "lh": 55,
+       "token": "font-size-title-1",
+       "weight": 500
+      },
+      {
+       "role": "title-2",
+       "size": 34,
+       "lh": 42,
+       "token": "font-size-title-2",
+       "weight": 500
+      },
+      {
+       "role": "title-3",
+       "size": 26,
+       "lh": 34,
+       "token": "font-size-title-3",
+       "weight": 500
+      },
+      {
+       "role": "body",
+       "size": 16,
+       "lh": 26,
+       "token": "font-size-body",
+       "weight": 400
+      },
+      {
+       "role": "caption",
+       "size": 13,
+       "lh": 21,
+       "token": "font-size-caption",
+       "weight": 400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Spacing",
+   "intro": "Space is named by relationship. Each step outward is the next Fibonacci number, about ×1.6.",
+   "cards": [
+    {
+     "type": "space-ladder",
+     "label": "Proximity ladder",
+     "span": "full",
+     "note": "inner < outer",
+     "levels": [
+      {
+       "name": "tight",
+       "px": 5,
+       "example": "icon + label"
+      },
+      {
+       "name": "related",
+       "px": 8,
+       "example": "title + subtitle"
+      },
+      {
+       "name": "item",
+       "px": 13,
+       "example": "paragraphs"
+      },
+      {
+       "name": "group",
+       "px": 21,
+       "example": "card + card"
+      },
+      {
+       "name": "section",
+       "px": 34,
+       "example": "sections"
+      },
+      {
+       "name": "region",
+       "px": 55,
+       "example": "regions"
+      },
+      {
+       "name": "landmark",
+       "px": 89,
+       "example": "hero"
+      }
+     ]
+    },
+    {
+     "type": "space-context",
+     "label": "Text",
+     "span": "half",
+     "rows": [
+      {
+       "context": "Eyebrow → title",
+       "token": "space-tight",
+       "px": 5
+      },
+      {
+       "context": "Title → subtitle",
+       "token": "space-related",
+       "px": 8
+      },
+      {
+       "context": "Paragraph → paragraph",
+       "token": "space-item",
+       "px": 13
+      },
+      {
+       "context": "Space above a heading",
+       "token": "space-section",
+       "px": 34
+      }
+     ]
+    },
+    {
+     "type": "space-context",
+     "label": "Components",
+     "span": "half",
+     "rows": [
+      {
+       "context": "Label → field",
+       "token": "space-tight",
+       "px": 5
+      },
+      {
+       "context": "Button ↔ button",
+       "token": "space-related",
+       "px": 8
+      },
+      {
+       "context": "Field → field",
+       "token": "space-item",
+       "px": 13
+      },
+      {
+       "context": "Body → actions (card)",
+       "token": "space-group",
+       "px": 21
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Spacing in context",
+   "intro": "A real component with redlines: every gap is a relationship token, inner always smaller than outer.",
+   "cards": [
+    {
+     "type": "space-example",
+     "label": "In context · Reading card",
+     "span": "full",
+     "note": "inner < outer",
+     "padding": 21,
+     "padding_token": "space-group",
+     "radius": 13,
+     "width": 300,
+     "blocks": [
+      {
+       "kind": "eyebrow",
+       "text": "Continue reading"
+      },
+      {
+       "gap": 5,
+       "token": "space-tight",
+       "what": "eyebrow → title"
+      },
+      {
+       "kind": "title",
+       "text": "The Overstory"
+      },
+      {
+       "gap": 8,
+       "token": "space-related",
+       "what": "title → detail"
+      },
+      {
+       "kind": "text",
+       "text": "Chapter 7 · 18 min left"
+      },
+      {
+       "gap": 13,
+       "token": "space-item",
+       "what": "detail → tags"
+      },
+      {
+       "kind": "chips",
+       "items": [
+        "Fiction",
+        "Trees"
+       ],
+       "gap": 8,
+       "gap_token": "space-related"
+      },
+      {
+       "gap": 21,
+       "token": "space-group",
+       "what": "tags → actions"
+      },
+      {
+       "kind": "buttons",
+       "items": [
+        "Later",
+        "Resume"
+       ],
+       "gap": 8,
+       "gap_token": "space-related"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Shape and motion",
+   "intro": "Radius by role, concentric when nested. One motion language: Calm.",
+   "cards": [
+    {
+     "type": "radius",
+     "label": "Radius by role",
+     "family": "Soft",
+     "values": [
+      {
+       "role": "small",
+       "px": 3,
+       "token": "radius-small",
+       "use": "tags, badges"
+      },
+      {
+       "role": "control",
+       "px": 8,
+       "token": "radius-control",
+       "use": "buttons, inputs"
+      },
+      {
+       "role": "container",
+       "px": 13,
+       "token": "radius-container",
+       "use": "cards, menus",
+       "nested": {
+        "padding": 8
+       }
+      },
+      {
+       "role": "overlay",
+       "px": 21,
+       "token": "radius-overlay",
+       "use": "dialogs, sheets"
+      },
+      {
+       "role": "pill",
+       "px": 9999,
+       "token": "radius-pill",
+       "use": "toggles, avatars"
+      }
+     ]
+    },
+    {
+     "type": "motion",
+     "label": "Recipes",
+     "preset": "Calm",
+     "rows": [
+      {
+       "recipe": "press",
+       "motion": "scale 0.98 + darker",
+       "duration": 89,
+       "easing": "ease-out"
+      },
+      {
+       "recipe": "element-enter",
+       "motion": "fade + rise 8px",
+       "duration": 233,
+       "easing": "cubic-bezier(0.23,1,0.32,1)"
+      },
+      {
+       "recipe": "sheet-in",
+       "motion": "slide up + scrim",
+       "duration": 377,
+       "easing": "cubic-bezier(0.32,0.72,0,1)"
+      },
+      {
+       "recipe": "page-forward",
+       "motion": "crossfade + rise 13px",
+       "duration": 377,
+       "easing": "cubic-bezier(0.23,1,0.32,1)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

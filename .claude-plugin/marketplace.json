@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "prelude",
+  "owner": { "name": "riggssssss", "url": "https://github.com/riggssssss" },
+  "description": "Install Prelude as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "prelude",
+      "source": "./",
+      "description": "Product-designer visual system for apps: define, enforce, review and document typography, color, spacing, shape, grid and motion.",
+      "keywords": ["design-system", "design-tokens", "ui"]
+    }
+  ]
+}
