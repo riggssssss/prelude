@@ -135,7 +135,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{font-weight:400;color:var(--label);text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
 td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
-.bar{height:6px;border-radius:3px;background:var(--ink);opacity:.8}
+.bar{height:2px;border-radius:1px;background:var(--ink);opacity:.75}
 /* contrast */
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
 .pair{border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
@@ -172,9 +172,9 @@ tr:last-child td{border-bottom:0}
 .shapes{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;flex:1;min-height:0}
 .shp{display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:var(--label)}
 .shp b{color:var(--ink);font-weight:500;font-size:12.5px}
-.shp .f{background:var(--fill);border:1.5px solid var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--soft);position:relative}
+.shp .f{background:var(--fill);border:1px solid var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--soft);position:relative}
 .shp .f.solid{background:var(--ink);border-color:var(--ink);color:#fff}
-.shp .in{position:absolute;background:#fff;border:1.5px dashed var(--soft)}
+.shp .in{position:absolute;background:#fff;border:1px dashed var(--soft)}
 /* space example (redlines on a real component) */
 .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:40px}
 .sx{position:relative;border:1px solid var(--line);background:#fff;font-family:var(--sans);color:var(--ink)}
@@ -570,7 +570,7 @@ class Doc:
         w, h = 46, 26
         x1, y1, x2, y2 = pts
         return (f'<svg class="curve" width="{w}" height="{h + 8}" viewBox="0 -4 {w} {h + 8}"><path d="M0 {h} L{w} 0" stroke="#E7E5E0" fill="none"/>'
-                f'<path d="M0 {h} C{x1 * w:.1f} {h - y1 * h:.1f} {x2 * w:.1f} {h - y2 * h:.1f} {w} 0" stroke="#171615" stroke-width="1.6" fill="none"/></svg>')
+                f'<path d="M0 {h} C{x1 * w:.1f} {h - y1 * h:.1f} {x2 * w:.1f} {h - y2 * h:.1f} {w} 0" stroke="#171615" stroke-width="1" fill="none"/></svg>')
 
     def motion(self, c):
         mx = max([r.get("duration", 0) for r in c.get("rows", [])] + [1])

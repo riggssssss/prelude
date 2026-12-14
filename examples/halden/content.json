@@ -282,15 +282,6 @@
      "width": 300,
      "blocks": [
       {
-       "kind": "eyebrow",
-       "text": "Continue reading"
-      },
-      {
-       "gap": 5,
-       "token": "space-tight",
-       "what": "eyebrow → title"
-      },
-      {
        "kind": "title",
        "text": "The Overstory"
       },
