@@ -164,6 +164,18 @@ Tell the user which level backs a value.
 | Line spacing ≥ 1.5 within paragraphs (AAA); content must survive a user-set 1.5 (AA) | standard | WCAG 2.2, 1.4.8 and 1.4.12 |
 | Operate surfaces: item title = UI size by weight, screen title ≤ 34 | ours | from the above |
 
+## Stable layout
+
+| Rule | Level | Source |
+|---|---|---|
+| Expert selection relies on spatial memory of where items were | measured | Cockburn, Gutwin & Greenberg, "A predictive model of menu performance", CHI 2007 |
+| Pointing time grows with distance and shrinks with target size | measured | Fitts, *J. Experimental Psychology* 47(6) (1954) |
+| Shifts within 500 ms of input are excluded from CLS; a shift is bad when unexpected | standard | web.dev, "Cumulative Layout Shift"; MDN `LayoutShift.hadRecentInput` |
+| Segments usually equal width; keep segment and title widths consistent | standard | Apple HIG, Segmented controls |
+| Tabular figures give every digit the same advance | standard | OpenType `tnum`; MDN `font-variant-numeric` |
+| Reserve bold width with a hidden bold copy | craft | CSS-Tricks, "When you change the font-weight" |
+| Ten stability rules and `check_shift.py` | ours | from the above |
+
 ## Plans and review order
 
 | Rule | Level | Source |

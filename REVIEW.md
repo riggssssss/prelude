@@ -48,6 +48,7 @@ A block target runs pass 2 for that block, plus the parts of pass 1 that touch i
 **Spacing/shape:** every gap maps to a relationship token (`space-tight`…`space-landmark`, inset, page); no two relationships share a value on one screen; inner < outer by ≥ one level; heading space above ≥ 2× below; components identical across window classes, layout spacing per class; radius by role (same role, same radius); nested near a corner: radius = outer − padding with floor (flared or pinched corners = fail); all buttons one radius, capsule or rounded never mixed at the same size; one corner shape (circular or squircle); edges touching the screen at 0.
 **Overlays:** presented per window class (OVERLAYS.md); scrim fades in and out with its surface, never pops; blur not animated; stays mounted through exit; drag has a non-drag alternative; focus trapped and returned.
 **Code:** ARCHITECTURE.md §7: no literal visual values, no outer margins, duplicated blocks (≥ 2) flagged for extraction with file list (`scripts/find_duplicates.py`).
+**Stability** (STABILITY.md): `scripts/check_shift.py <url>` at 390 and 1280 says "Nothing moved"; else each shift is a severity-3 finding with its cause (weight change, swapped label, proportional digits, conditional text, centered control, missing `scrollbar-gutter`).
 **Motion:** duration/easing tokens only; no `transition: all`; only `transform`/`opacity`; exit shorter than enter; reduced-motion variant exists.
 
 **References:** nothing resembles an `avoid` reference; liked aspects show where they were adopted.

@@ -64,6 +64,6 @@ Each `ui/` and `patterns/` folder maps 1:1 to a page in `design/components/` or 
 
 ## 7. Check (used by `review-*`)
 
-No literal visual values outside `design/`; no component with outer margin; no ≥ 2 duplicated style blocks; overlays only through the global components; motion only through recipes; every `ui/` component has a doc page.
+No literal visual values outside `design/`; no component with outer margin; no ≥ 2 duplicated style blocks; overlays only through the global components; motion only through recipes; states change paint, never size (STABILITY.md: no weight change on select, labels stacked, `tabular-nums` on changing numbers, `scrollbar-gutter: stable`); every `ui/` component has a doc page.
 
 For deeper React work: `vercel-composition-patterns` (API design) and `react-best-practices` (performance) skills, if installed.

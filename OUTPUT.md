@@ -105,6 +105,7 @@ Before creating or changing any UI, read `IDENTITY.md`.
 - Use only semantic tokens from <tokens path>. No hand-written color, size, space, radius, duration or easing. Missing token: propose it first.
 - Icons: only <family>, sizes from `IDENTITY.md`.
 - New component or screen: spec it first (`/prelude spec <name>`). Reuse `design/components/` before creating. Anything used twice becomes a global component (ui/ or patterns/); screens don't style; components have no outer margin.
+- Operating a control moves nothing: no weight or size change between states, swapped labels keep their width, changing numbers use `tabular-nums`, conditional text reserves its space (skill `prelude`, STABILITY.md; check with its `scripts/check_shift.py <url>`).
 - Overlays only through the global Sheet/Dialog/Menu/Toast (presentation per window class in `IDENTITY.md`).
 - After building: `/prelude review`. A hook flags hand-written values after each edit: replace them with the token it names.
 - (Only once a plan exists, PLAN.md) UI work follows `design/plan.json`; log in `design/PROGRESS.md`. Session touching UI with open items: say the status line (`python3 <skill>/scripts/plan.py status`) and offer `/prelude next`; never start it unasked. Work outside the plan: add it with `plan.py add`.

@@ -85,7 +85,7 @@ Recipes come from the preset (MOTION-PRESETS.md fills them). Rules for every pre
 
 ## 7. Performance
 
-Animate only `transform` and `opacity` (`filter` with care). Never `width`, `height`, `top`, `margin`. Never `transition: all`. 60fps on the audience's weakest device. React Native: run on the UI thread (Reanimated worklets, `useNativeDriver: true`).
+Animate only `transform` and `opacity` (`filter` with care). Never `width`, `height`, `top`, `margin`, and never change `font-weight`, `padding` or `border-width` between states: the control would move (STABILITY.md). Never `transition: all`. 60fps on the audience's weakest device. React Native: run on the UI thread (Reanimated worklets, `useNativeDriver: true`).
 
 ## 8. Reduced motion (mandatory)
 

@@ -239,8 +239,9 @@ The review:
 
 1. runs an automatic scan for off-system values;
 2. looks at the rendered result if it can (mobile and desktop, light and dark);
-3. walks a checklist covering type, color, icons, spacing, motion and accessibility;
-4. delivers a report: failures, deviations, missing tokens and what it couldn't check.
+3. operates every toggle, tab and switch and reports anything that moves (the control, titles, the top of the list): a professional UI keeps still under the finger;
+4. walks a checklist covering type, color, icons, spacing, motion and accessibility;
+5. delivers a report: failures, deviations, missing tokens and what it couldn't check.
 
 It fixes nothing unless you ask.
 
@@ -452,6 +453,9 @@ python3 ~/.claude/skills/prelude/scripts/collect_icons.py src --root . --out des
 # system document: draft content from tokens, then HTML + PDF
 python3 ~/.claude/skills/prelude/scripts/scaffold_doc.py design/tokens/tokens.json --title MyApp --lang en --out design/doc/content.json
 python3 ~/.claude/skills/prelude/scripts/build_doc.py design/doc/content.json --out design/doc/system.pdf
+
+# what moves when a toggle, tab or button is operated (needs Playwright)
+python3 ~/.claude/skills/prelude/scripts/check_shift.py http://localhost:5173 --width 390
 
 # the plan: where you are, what's next (run from the project root)
 python3 ~/.claude/skills/prelude/scripts/plan.py status
