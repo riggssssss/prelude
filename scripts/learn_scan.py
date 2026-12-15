@@ -73,7 +73,8 @@ def families(text):
     for raw in RE_FAMILY.findall(text):
         for part in raw.split(","):
             name = part.strip().strip("'\"").strip()
-            if name and name.lower() not in GENERIC and not name.startswith(("var(", "$", "{")):
+            if (name and name.lower() not in GENERIC and not name.startswith(("var(", "$", "{"))
+                    and re.fullmatch(r"[\w .-]{2,40}", name)):
                 out.append(name)
                 break
     for group in RE_NEXTFONT.findall(text):
