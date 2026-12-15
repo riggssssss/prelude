@@ -61,6 +61,7 @@ Basis: Fitts's law (1954) [measured]; ~9.2mm min for thumb taps (Parhi, Karlson 
 - Icon alone only for universal meanings (search, close, menu, home). Unlabeled icons get misread [measured, NN/g].
 - Interactive icon without visible text: accessible name (`aria-label`, `accessibilityLabel`).
 - Informative icons (status, error): 3:1 contrast (WCAG 1.4.11).
+- Right-to-left: directional icons (back, forward, chevrons, arrows, undo) are marked "mirrors"; media controls, clocks, checkmarks and logos never mirror (LOCALE.md rule 7).
 
 ## Propose
 

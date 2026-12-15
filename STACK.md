@@ -28,6 +28,7 @@ Left to you: recommend from the table below, one line why per layer, one line of
 | Overlays | sheet with detents, drag, close threshold, scrim | phase 6, OVERLAYS.md |
 | Icons | phase 4 family must ship for this platform | phase 4 |
 | Fonts | loading, license for app/web, variable axes, fallback metrics | phase 2 |
+| Strings (i18n) | catalogs, ICU plurals, locale formats, RTL; chosen with the framework even for one language | LOCALE.md |
 
 ## Starting points by surface
 

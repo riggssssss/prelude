@@ -73,7 +73,7 @@ In a project with `IDENTITY.md`, every session opens with one line, so you know 
 
 It also reminds Claude to read `IDENTITY.md` before touching UI. It adds `+N commits → /prelude docs` when the docs fell behind. Outside such projects it says nothing.
 
-After each edit to a UI file, a second hook checks only the lines just written. A hand-written color, space, radius, type size or duration gets flagged with the token to use (`24px: not a space token; nearest: var(--space-group) (21px)`), and Claude fixes it on the spot. It also flags a `:hover` style outside `@media (hover: hover)`, because touch screens have no hover and the style sticks after a tap (TOUCH.md). It skips token files, logos and SVG paths, and is silent when the code is clean. Turn it off with `/prelude change edit-check off`.
+After each edit to a UI file, a second hook checks only the lines just written. A hand-written color, space, radius, type size or duration gets flagged with the token to use (`24px: not a space token; nearest: var(--space-group) (21px)`), and Claude fixes it on the spot. It also flags `margin-left`, `ml-4`, `EdgeInsets.only(left:)` and other left/right forms, because they break right-to-left languages (LOCALE.md), and a `:hover` style outside `@media (hover: hover)`, because touch screens have no hover and the style sticks after a tap (TOUCH.md). It skips token files, logos and SVG paths, and is silent when the code is clean. Turn it off with `/prelude change edit-check off`.
 
 ---
 
@@ -94,7 +94,7 @@ After each edit to a UI file, a second hook checks only the lines just written. 
 - **When creating a new project**, before designing or coding the first screen.
 - **When inheriting a project** with UI but no clear system.
 - **Before every new component, pattern or screen.**
-- **After building**, to review.
+- **After building**, to review and fix what matters.
 - **After a batch of changes**, to bring docs up to date.
 
 Don't use it to polish one screen's style with no system behind it. That's what `impeccable` is for, and it also reads the `PRODUCT.md` Prelude writes.
@@ -242,9 +242,11 @@ The review:
 2. looks at the rendered result if it can (mobile and desktop, light and dark);
 3. operates every toggle, tab and switch and reports anything that moves (the control, titles, the top of the list): a professional UI keeps still under the finger;
 4. walks a checklist covering type, color, icons, spacing, motion and accessibility;
-5. delivers a report: failures, deviations, missing tokens and what it couldn't check.
+5. delivers a report: failures, deviations, missing tokens and what it couldn't check;
+6. asks once what to fix: the serious ones (severity 3-4, recommended), everything, or nothing;
+7. fixes in one batch at the source (token, then component, then screen), checks the result once, and says what is fixed and what is still open.
 
-It fixes nothing unless you ask.
+The review never edits before you choose. To skip the question, ask for both at once: `/prelude review checkout fix` or "revisa y arregla el checkout".
 
 Each screen is reviewed in three passes: the whole screen first (hierarchy, one primary action, the blur and 5-second tests), then block by block in reading order (header, summary, form…), then states and sizes (empty, error, loading, mobile, desktop, dark). Findings are rated 0-4 by how much they hurt the user and say where to fix them: a token, a component or the screen.
 
@@ -287,6 +289,10 @@ The plan lives in the project, and the `CLAUDE.md` block points to it. Open a ne
 No need to invoke it every time. The block it leaves in `CLAUDE.md` tells Claude, in every session on the project, to read `IDENTITY.md`, use only tokens, spec before creating and review with Prelude when done. The edit hook catches hand-written values as they are typed.
 
 ---
+
+## Any language, any platform
+
+An app can launch in one language, but its code is never tied to one. From the first screen Prelude keeps every visible string in the platform's catalog (ICU messages on the web, String Catalogs on Apple, `strings.xml` on Android, ARB on Flutter), writes whole sentences with placeholders, takes plurals, dates, numbers and money from the locale, sizes text for the longest translation (short labels can triple) and uses start/end instead of left/right, so right-to-left languages work. Reviews run the app in a pseudo-locale and in right-to-left. On the web each language gets its own URL with `hreflang`, as Google asks. Details and sources: `LOCALE.md`.
 
 ## Your style
 

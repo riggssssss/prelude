@@ -22,6 +22,18 @@ SKIP_NAME = re.compile(r"(logo|brand|illustration|\.test\.|\.spec\.|tokens?\.)",
 SKIP_LINE = re.compile(r"<(svg|path|circle|rect|ellipse|polygon|line|g|stop|linearGradient)\b|\bd=\"|@media|@container")
 HOVER = re.compile(r":hover\b")
 HOVER_GATE = re.compile(r"hover\s*:\s*hover|hoverOnlyWhenSupported")
+WEB = {".css", ".scss", ".sass", ".less", ".html", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".vue", ".svelte", ".astro"}
+MARKUP = {".html", ".jsx", ".tsx", ".vue", ".svelte", ".astro"}
+SIDES = [  # (extensions, pattern, start/end form)
+    (WEB, r"\b(?:margin|padding|border)-(?:left|right)\b", "`margin-inline-start` / `padding-inline-end` / `border-inline-start`"),
+    (WEB, r"(?<![\w-])(?:left|right)\s*:\s*[-\d'\"v]", "`inset-inline-start` / `inset-inline-end` (RN: `start` / `end`)"),
+    (WEB, r"\b(?:text-align|textAlign|float)\s*:\s*['\"]?(?:left|right)\b", "`start` / `end`"),
+    (WEB, r"\b(?:margin|padding|border)(?:Left|Right)\b", "`marginInlineStart` (CSS-in-JS) or `marginStart` (React Native)"),
+    (MARKUP, r"(?<![\w-])-?(?:ml|mr|pl|pr|left|right|border-[lr]|rounded-[lr]|rounded-[tb][lr]|scroll-[mp][lr])-[\w\[\]./-]+|(?<![\w-])text-(?:left|right)\b", "Tailwind `ms-` `me-` `ps-` `pe-` `start-` `end-` `border-s` `rounded-s` `text-start`"),
+    ({".swift"}, r"\b(?:leftAnchor|rightAnchor)\b|\.(?:left|right)\b(?=\s*$|\s*[,)])", "`leadingAnchor` / `.leading` / `.natural`"),
+    ({".kt", ".kts"}, r"\b(?:left|right)\s*=\s*\d|AbsoluteAlignment|Arrangement\.Absolute", "`start` / `end`, `Alignment.*Start`"),
+    ({".dart"}, r"EdgeInsets\.(?:only\((?=[^)]*\b(?:left|right):)|fromLTRB)|\bAlignment\.\w*(?:Left|Right)\b|TextAlign\.(?:left|right)\b", "`EdgeInsetsDirectional`, `AlignmentDirectional`, `TextAlign.start`"),
+]
 CAT_WORDS = {
     "color": ("color", "bg", "surface", "text", "border", "fg", "accent"),
     "space": ("space", "gap", "inset", "pad", "margin", "gutter"),
@@ -177,7 +189,8 @@ def main():
         text = f.read()
     only = new_line_numbers(text, payload)
 
-    off, literal, hover = [], [], []
+    off, literal, hover, sides = [], [], [], []
+    side_rules = [(re.compile(rx), hint) for exts, rx, hint in SIDES if ext in exts]
     gated = bool(HOVER_GATE.search(text))
     for i, line in enumerate(text.splitlines(), 1):
         if only is not None and i not in only:
@@ -186,12 +199,17 @@ def main():
             continue
         if not gated and HOVER.search(line):
             hover.append(f"{rel}:{i} `:hover` outside `@media (hover: hover)`")
+        for rx, hint in side_rules:
+            m = rx.search(line)
+            if m:
+                sides.append(f"{rel}:{i} `{m.group(0).strip()}`: use {hint}")
+                break
         for cat, key, raw in at.extract(line, ext):
             if cat not in at.DEFAULT_CATS or key in at.FREE[cat]:
                 continue
             tip, exact = suggest(cat, key, tokens)
             (literal if exact else off).append(f"{rel}:{i} `{raw}`: {tip}")
-    if not off and not literal and not hover:
+    if not off and not literal and not hover and not sides:
         return
 
     parts, notes = [], []
@@ -218,6 +236,13 @@ def main():
             "and tappable elements need a visible `:active` state."
         )
         notes.append(f"{len(hover)} ungated hover")
+    if sides:
+        parts.append(
+            "Prelude: left/right breaks right-to-left languages (skill prelude, LOCALE.md rule 6).\n"
+            + "\n".join(f"- {s}" for s in sides[:MAX_SHOWN])
+            + "\nUse the start/end form. Physical on purpose (a map, a slider's track, a mirrored icon)? Keep it and say why in one line."
+        )
+        notes.append(f"{len(sides)} left/right")
     print(json.dumps({
         "decision": "block",
         "reason": "\n\n".join(parts),

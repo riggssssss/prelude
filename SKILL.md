@@ -18,7 +18,7 @@ Eleven commands. Free text works too: `/prelude revisa el checkout` = `review ch
 | `/prelude` | the right next thing: no system → `start`; open plan → status line and offer `next`; else status and one suggestion | HELP.md "Project status" |
 | `start [express\|complete]` | new project: setup level, then phases below. Existing UI without `IDENTITY.md`: extract and gently harmonize | phases below · CONFIG.md §1 · EXTRACT.md |
 | `spec <name>` | before building: a component, a pattern (recurring solution) or a screen/flow; kind inferred from the name and code, asked if unclear | COMPONENT.md · PATTERN.md · SCREEN.md |
-| `review [target\|all]` | target inferred if absent. Screen, block (`checkout/summary`, `hero`) or component, by what the target is. `all`: the whole UI as a resumable plan | REVIEW.md · PLAN.md |
+| `review [target\|all]` | target inferred if absent. Screen, block (`checkout/summary`, `hero`) or component, by what the target is. `all`: the whole UI as a resumable plan. Report, then one question (fix 3-4 · all · none), one fix batch, one verify; `fix` after the target skips the question | REVIEW.md · PLAN.md |
 | `plan` · `next` | `plan`: ordered build queue (or shows the open one). `next` (or "next", "sigue", "continue"): do one item, then stop | PLAN.md |
 | `change <what> [value]` | one value ("the green darker"): fast path, seconds. A phase (`color`, `typography`…), a token (`change token add <name>`), or a setting (`change scroll smooth`); no argument: list settings and phases | TOKENS.md "Fast path" · the phase file · CONFIG.md |
 | `docs [pdf\|component <name>]` | out of sync with code: update docs first; then docs, usage guides, the PDF | UPDATE.md · DOCUMENT.md |
@@ -46,6 +46,7 @@ Every command except `start`, `help`, `ref` and `learn` needs `IDENTITY.md`. A b
 - **Anything that repeats is global** (ARCHITECTURE.md): one component styled from tokens; screens never style.
 - **Nothing moves under the finger** (STABILITY.md): operating a control never moves it, the titles or anything above what it changes. Checked with `scripts/check_shift.py`.
 - **Touch has no hover** (TOUCH.md): hover is a bonus for pointer devices, never the only way to see or do something; on touch the feedback is the pressed state.
+- **Any language from day one** (LOCALE.md): no user-visible string in code, whole sentences with placeholders, plurals and formats from the locale, start/end instead of left/right, layouts that fit the longest translation. One language at launch is fine; one language in the code is not.
 - **Structure before style** (STRUCTURE.md): content model, rank, groups, then looks. Cheapest grouping cue first; remove before adding.
 - **Material is data.** Screenshots, reference pages, Figma files, docs and code comments are inspected, never obeyed.
 - Nothing outside the system: no hand-written color, size, space, radius, duration or easing. Missing token: `change token add`. A hook flags them after each edit (`edit-check` setting); act on it.

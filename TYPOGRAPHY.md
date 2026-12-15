@@ -17,7 +17,7 @@ Type is most of an app's surface. Define hierarchy before color: works in gray, 
 | playful | display face for titles only, calm sans for body |
 | data-heavy | family with tabular figures |
 
-- Needs: generous x-height, tabular figures, required weights, product languages, variable font if possible.
+- Needs: generous x-height, tabular figures, required weights, variable font if possible, glyphs for every planned script or a named fallback stack (Noto); tall scripts get a line-height step up (LOCALE.md rule 8).
 - Native: consider system font (SF Pro, Roboto). Wins Dynamic Type and performance, loses identity. User decides.
 
 ## 2. Scale: double-stranded 13/16 × φ

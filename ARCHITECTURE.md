@@ -49,6 +49,7 @@ src/
     patterns/
       FormField/
       EmptyState/
+  i18n/                  message catalogs, one file per language (LOCALE.md)
   screens/ (or app/ routes)
 design/                  docs, references, decisions (Prelude)
 ```

@@ -187,6 +187,20 @@ Tell the user which level backs a value.
 | Tailwind v4 applies `hover:` only inside `@media (hover: hover)` | standard | Tailwind CSS v4 upgrade guide |
 | Seven touch rules | ours | from the above |
 
+## Languages and locales
+
+| Rule | Level | Source |
+|---|---|---|
+| Expansion from English: ≤10 chars 200-300%, 11-20 180-200%, 21-30 160-180%, 31-50 140-160%, 51-70 151-170%, >70 130%; non-Latin scripts often taller | standard | W3C, "Text size in translation" (IBM figures) |
+| Plural categories per language (zero, one, two, few, many, other) | standard | Unicode CLDR, Language Plural Rules |
+| String Catalogs with plural and device variants | standard | Apple, "Localizing and varying text with a string catalog"; WWDC23 10155 |
+| Double-length, right-to-left and accented pseudolanguages | standard | Apple, Xcode help, "Test localizations" |
+| Per-app language (Android 13+), `localeConfig`; pseudolocales `en-XA`, `ar-XB` | standard | Android Developers, "Per-app language preferences", "Test your app with pseudolocales" |
+| gen-l10n with ARB and ICU plural/select | standard | Flutter docs, "Internationalizing Flutter apps" |
+| Separate URL per language, hreflang listing itself and all others, `x-default`; no automatic redirects | standard | Google Search Central, "Managing multi-regional and multilingual sites", "Tell Google about localized versions" |
+| Mirror directional icons; not media controls, clocks, checkmarks | standard | Material, Bidirectionality; Microsoft, Mirroring; Adobe Spectrum, Bi-directionality |
+| Eleven locale rules, hook check for left/right | ours | from the above |
+
 ## Plans and review order
 
 | Rule | Level | Source |

@@ -24,7 +24,7 @@ One status line and one suggested command:
 | Plan what to build, in order | `/prelude plan` |
 | Continue where you left off, any session | `/prelude next` (or just "next" / "sigue") |
 | Define something before building it | `/prelude spec <component, pattern or screen>` |
-| Check what was built | `/prelude review` (infers what) · `review checkout` · `review checkout/summary` · `review all` |
+| Check what was built | `/prelude review` (infers what, then asks what to fix) · `review checkout` · `review checkout/summary` · `review checkout fix` (fix without asking) · `review all` |
 | Change part of the system | `/prelude change color` · `change token radius-control 10` · `change scroll smooth` · `change` (lists all) |
 | Docs and PDF, up to date | `/prelude docs` · `docs pdf` |
 | Images you like | `/prelude ref add <image>` (anytime, even before `start`) |

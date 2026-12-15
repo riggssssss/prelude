@@ -108,8 +108,9 @@ Before creating or changing any UI, read `IDENTITY.md`.
 - New component or screen: spec it first (`/prelude spec <name>`). Reuse `design/components/` before creating. Anything used twice becomes a global component (ui/ or patterns/); screens don't style; components have no outer margin.
 - Operating a control moves nothing: no weight or size change between states, swapped labels keep their width, changing numbers use `tabular-nums`, conditional text reserves its space (skill `prelude`, STABILITY.md; check with its `scripts/check_shift.py <url>`).
 - Touch has no hover: nothing only on hover (actions, info, menus reachable by tap and keyboard), hover styles inside `@media (hover: hover)`, every tappable element has a visible pressed state (skill `prelude`, TOUCH.md).
+- Any language: every user-visible string from the message catalog (no literals, no concatenation, plurals via ICU or the platform), dates/numbers/money via the locale, start/end instead of left/right, no fixed widths on text (skill `prelude`, LOCALE.md).
 - Overlays only through the global Sheet/Dialog/Menu/Toast (presentation per window class in `IDENTITY.md`).
-- After building: `/prelude review`. A hook flags hand-written values after each edit: replace them with the token it names.
+- After building: `/prelude review`; it reports, asks what to fix, fixes at the source and verifies once. A hook flags hand-written values after each edit: replace them with the token it names.
 - (Only once a plan exists, PLAN.md) UI work follows `design/plan.json`; log in `design/PROGRESS.md`. Session touching UI with open items: say the status line (`python3 <skill>/scripts/plan.py status`) and offer `/prelude next`; never start it unasked. Work outside the plan: add it with `plan.py add`.
 - (Only once a library exists, LIBRARY.md) Import components from <library> first; anything new that repeats goes through `/prelude library add`.
 - System changes: `design/CONTRIBUTING.md`, entry in `design/CHANGELOG.md`. After UI changes: `/prelude docs`.

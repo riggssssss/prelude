@@ -28,7 +28,13 @@ Check a screen, a block of a screen, or a component against `IDENTITY.md`. Measu
 4. **Walk the checklist** in the passes below. Each item answered with evidence: file:line, measured value, or screenshot. "Fine" without evidence doesn't count.
 5. **Weigh before reporting.** Some signals are *weak alone*: one off-grid icon gap, one hand-written duration, one extra gray. Report them only in a cluster, or when the same value repeats. A deviation can be deliberate (optical correction, brand moment, a platform rule). If the code or the decision log says so, keep it and don't report it. One finding that matters beats ten nits.
 6. **Rate** each finding 0-4 (PLAN.md §7) and say where it lives: token, component, pattern or screen. A plan exists: record each with `plan.py finding`.
-7. **Report** in format below. A review touches no files. A path alone is not a request to edit. Fix only when asked: then fix in one batch, at the source (PLAN.md §6), and rescan once. End with the next step: inside a plan, the status footer; outside, the next block or screen worth reviewing.
+7. **Report** in format below. The review itself touches no files; a path alone is not a request to edit.
+8. **Decide, fix, verify.** Findings exist: ask once with the question tool: fix severity 3-4 now (recommended when any exist) · fix all · report only. The user already asked for fixes ("revisa y arregla", `review <target> fix`): skip the question. Then:
+   1. Suggest a commit first, so the batch can be reverted. Never commit unasked.
+   2. Fix in one batch, at the source (PLAN.md §6): token, then component, then pattern, then screen.
+   3. Verify once: rescan the touched files, re-screenshot only the touched blocks, rerun `check_shift.py` if a control was touched.
+   4. Close with one line per finding: fixed and verified, or still open and why. One batch and one verify, never a loop; what remains stays in the report (or the plan as `queued`).
+   End with the next step: inside a plan, the status footer; outside, the next block or screen worth reviewing.
 
 ## Passes
 
@@ -68,7 +74,7 @@ A block target runs pass 2 for that block, plus the parts of pass 1 that touch i
 - Every state exists and is distinct: rest, hover, focus, pressed, selected, disabled, error, loading.
 - Touch (TOUCH.md): nothing only on hover; hover styles inside `@media (hover: hover)`; visible pressed state.
 - Focus visible without relying on brand color, 3:1.
-- Works with long text, translated (+30%), 200% zoom.
+- Works with long text, the pseudo-locale and right-to-left, 200% zoom (LOCALE.md).
 - Adapts to container, not only viewport.
 - Choreography per MOTION.md for its type.
 - Doesn't duplicate an existing component with a different look.

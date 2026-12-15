@@ -55,7 +55,7 @@ Proportion tool, not beauty guarantee: golden-rectangle preference studies are m
 
 ## 6. Reading order
 
-- Text-heavy pages scanned in F-pattern [measured, NN/g eye tracking]. Key content top-left (top-right in RTL).
+- Text-heavy pages scanned in F-pattern [measured, NN/g eye tracking]. Key content top-start (top-left, top-right in RTL).
 - Squint test: blurred, primary, secondary and groups still visible in that order.
 - DOM and focus order = visual order.
 - Safe areas: notch, gesture bar; web `env(safe-area-inset-*)`.

@@ -70,7 +70,9 @@ Ask a question only if its answer changes a decision in phases 2-8. If every pla
 **Round 3: direction** ([STYLES.md](STYLES.md))
 7. Suggest 2-3 directions that fit personality, job, surface and the `overall` references (one line why, one line risk each). User picks one primary direction and, optionally, one accent trait. Product UI: timeless base, trends in replaceable token layers.
 
-Extra question only for a material gap: accessibility needs (older users, low vision, CVD), scripts and languages, technical limits.
+Languages: ask with round 1 as options (one language at launch, built for any · several at launch · includes right-to-left or non-Latin scripts). Default when unanswered: one at launch, built for any, RTL tested (LOCALE.md).
+
+Extra question only for a material gap: accessibility needs (older users, low vision, CVD), technical limits.
 
 ## After each reply, close the gaps
 
