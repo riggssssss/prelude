@@ -103,7 +103,7 @@ Don't use it to polish one screen's style with no system behind it. That's what 
 
 ## Commands
 
-Ten, and plain words work too (`/prelude the buttons look different on each screen`).
+Eleven, and plain words work too (`/prelude the buttons look different on each screen`).
 
 | Command | What it does |
 |---|---|
@@ -117,6 +117,7 @@ Ten, and plain words work too (`/prelude the buttons look different on each scre
 | `ref` | images you like and what you like in them |
 | `library` | turn your components into a reusable kit |
 | `figma pull\|push <url>` | sync with Figma |
+| `learn <folders>` | learn your style from your own projects, privately |
 
 `/prelude help` shows them with examples, good practices and the project's status. Older names (`init`, `extract`, `component`, `review-screen`, `token`, `config`, `document`, `update`…) still work.
 
@@ -287,6 +288,21 @@ No need to invoke it every time. The block it leaves in `CLAUDE.md` tells Claude
 
 ---
 
+## Your style
+
+```
+/prelude learn ~/work/app ~/work/site ~/work/tool
+```
+
+Prelude measures your own projects (type, weights, color temperament, radius, borders vs shadows, spacing, motion) and keeps what repeats in at least two of them, each trait with its evidence ("hairlines, no shadows: 3 of 5"). You strike anything that was a client's brand rather than your taste. From then on, `start` fills in what it already knows about you instead of asking, labels those choices "from your style", and still gives each project one signature choice that is new, so your work doesn't all look the same. The brief, a client's brand and accessibility always win over taste.
+
+When you correct something ("too big", "it moves"), Prelude fixes it and notes the lesson:
+
+- **taste** lessons (a matter of preference) go into your profile;
+- **quality** lessons (anyone would call it a defect) are candidates to improve Prelude for everyone: `/prelude learn promote` drafts the rule, the check and the source, and only becomes a default with evidence beyond one person.
+
+Everything is local: the profile and lessons live in `~/.claude/prelude/`, outside the skill and any repository. Nothing is uploaded or posted.
+
 ## Component library
 
 Once the project's global components are proven, `/prelude library` turns them into a library other projects can use, the way kits like shadcn/ui or Radix Themes work, but with your own system inside:
@@ -456,6 +472,9 @@ python3 ~/.claude/skills/prelude/scripts/build_doc.py design/doc/content.json --
 
 # what moves when a toggle, tab or button is operated (needs Playwright)
 python3 ~/.claude/skills/prelude/scripts/check_shift.py http://localhost:5173 --width 390
+
+# your habits across your own projects (prints only, stores nothing)
+python3 ~/.claude/skills/prelude/scripts/learn_scan.py ~/work/app ~/work/site
 
 # the plan: where you are, what's next (run from the project root)
 python3 ~/.claude/skills/prelude/scripts/plan.py status

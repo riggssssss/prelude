@@ -10,7 +10,7 @@ By setup level (CONFIG.md): **express** asks only user and job, platform and dir
 
 ## Explore first
 
-Read README, app copy, routes, `package.json` or native project, brand assets, `design/references/`, named competitors, and anything the user already said. Fill every slot you can (table below) as "inferred". Only the rest becomes questions.
+Read `~/.claude/prelude/taste.md` if it exists (LEARN.md: its traits are "from your style", confirmed, not asked), README, app copy, routes, `package.json` or native project, brand assets, `design/references/`, named competitors, and anything the user already said. Fill every slot you can (table below) as "inferred". Only the rest becomes questions.
 
 ## Clarity meter
 

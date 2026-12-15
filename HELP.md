@@ -30,6 +30,7 @@ One status line and one suggested command:
 | Images you like | `/prelude ref add <image>` (anytime, even before `start`) |
 | Share components with other projects | `/prelude library` |
 | Figma | `/prelude figma pull <url>` · `figma push <url>` |
+| Teach it your style (stays on your computer) | `/prelude learn ~/work/app ~/work/site` |
 | Not sure | `/prelude`, or say it in your words: `/prelude the buttons look different on each screen` |
 
 Phases for `change`: `product` · `stack` · `typography` · `color` · `icons` · `spacing` · `grid` · `motion`.
