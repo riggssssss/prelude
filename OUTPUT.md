@@ -104,12 +104,12 @@ Add this block once: to `AGENTS.md` if it exists and `CLAUDE.md` imports it (`@A
 Before creating or changing any UI, read `IDENTITY.md`.
 - Use only semantic tokens from <tokens path>. No hand-written color, size, space, radius, duration or easing. Missing token: propose it first.
 - Icons: only <family>, sizes from `IDENTITY.md`.
-- New component or screen: spec it first with skill `prelude` (`component` / `screen`). Reuse `design/components/` before creating. Anything used twice becomes a global component (ui/ or patterns/); screens don't style; components have no outer margin.
+- New component or screen: spec it first (`/prelude spec <name>`). Reuse `design/components/` before creating. Anything used twice becomes a global component (ui/ or patterns/); screens don't style; components have no outer margin.
 - Overlays only through the global Sheet/Dialog/Menu/Toast (presentation per window class in `IDENTITY.md`).
-- After building: review with skill `prelude` (`review-screen` / `review-block` / `review-component`).
+- After building: `/prelude review`. A hook flags hand-written values after each edit: replace them with the token it names.
 - (Only once a plan exists, PLAN.md) UI work follows `design/plan.json`; log in `design/PROGRESS.md`. Session touching UI with open items: say the status line (`python3 <skill>/scripts/plan.py status`) and offer `/prelude next`; never start it unasked. Work outside the plan: add it with `plan.py add`.
-- (Only once a library exists, LIBRARY.md) Import components from <library> first; anything new that repeats goes through `prelude library add`.
-- System changes: `design/CONTRIBUTING.md`, entry in `design/CHANGELOG.md`. After UI changes: skill `prelude` `update`.
+- (Only once a library exists, LIBRARY.md) Import components from <library> first; anything new that repeats goes through `/prelude library add`.
+- System changes: `design/CONTRIBUTING.md`, entry in `design/CHANGELOG.md`. After UI changes: `/prelude docs`.
 <!-- prelude:end -->
 ```
 

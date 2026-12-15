@@ -37,7 +37,7 @@ def die(msg):
 
 def load():
     if not os.path.exists(PLAN):
-        die(f"no {PLAN}. Create one with `/prelude plan` or `/prelude review-all`.")
+        die(f"no {PLAN}. Create one with `/prelude plan` or `/prelude review all`.")
     with open(PLAN, encoding="utf-8") as f:
         return json.load(f)
 

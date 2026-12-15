@@ -91,7 +91,7 @@ def main():
     elif plan:
         parts.append(f"plan {plan['done']}/{plan['total']} ✓")
     if behind:
-        parts.append(f"+{behind} commits → /prelude update")
+        parts.append(f"+{behind} commits → /prelude docs")
     user_line = " · ".join(parts)
 
     rel = os.path.relpath(root, data.get("cwd") or os.getcwd())
@@ -99,7 +99,7 @@ def main():
     context = [
         f"Prelude design system is active in this project ({where}). Shown to the user at session start: \"{user_line}\".",
         f"Before creating or changing any UI, read {where} and use only its tokens"
-        + (f" ({tokens})" if tokens else "") + "; spec new components or screens with skill `prelude`, review after building.",
+        + (f" ({tokens})" if tokens else "") + "; spec new components or screens (`/prelude spec`), review after building (`/prelude review`).",
         "When a reply applies the system to UI work, you may start it with ♩ so the user sees Prelude is on.",
     ]
     if plan and plan["next"]:
@@ -108,7 +108,7 @@ def main():
             f"{plan['open']} findings open ({plan['major']} major). If this session touches UI, mention it once in the "
             "user's language and offer `/prelude next`; never start it unasked or interrupt another task.")
     if behind:
-        context.append(f"{behind} commits since IDENTITY.md was synced: suggest `/prelude update` when relevant.")
+        context.append(f"{behind} commits since IDENTITY.md was synced: suggest `/prelude docs` when relevant.")
 
     print(json.dumps({
         "systemMessage": user_line,

@@ -12,7 +12,7 @@ Ask once, before phase 1, in the user's language, with the steps and a rough tim
 | **Normal** (recommended) | phase 1 as in PRODUCT-BRIEF.md; one proposal per phase with only the 1-2 decisions that change the result | defaults, listed so they can be changed | ~25 min |
 | **Complete** | every phase in full, plus the advanced settings below, each with options and a recommendation | all asked | ~45 min |
 
-`init express` and `init complete` skip the question. Every level writes the same files and passes the same checks. A level only changes how much is asked; anything not asked gets the direction's default and is marked "default" in Settings.
+`start express` and `start complete` skip the question. Every level writes the same files and passes the same checks. A level only changes how much is asked; anything not asked gets the direction's default and is marked "default" in Settings.
 
 ## 2. Settings registry
 
@@ -35,6 +35,7 @@ Ask once, before phase 1, in the user's language, with the steps and a rough tim
 | `scroll.mode` | native · smooth | native (apps), suggested smooth for portfolio/editorial | 7 | normal (web), complete |
 | `scroll.lerp` | 0.07-0.15 | 0.1 | 7 | complete |
 | `doc.lang` | language | user's | 8 | never asked |
+| `edit-check` | on · off | on | 8 | never asked: after each UI edit, a hook flags hand-written values and names the token |
 
 ## 3. `config` mode
 

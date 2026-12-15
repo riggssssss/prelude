@@ -16,6 +16,6 @@ Product design starts at the problem, not the UI. Discover, define, structure, d
    - edge cases and open decisions.
    Done: someone not in this conversation could build it without asking.
 7. **Build order:** skeleton and grid, then blocks top to bottom, then states, then compact and expanded, then motion last (PLAN.md §2).
-8. **Design QA after build:** `review-screen` against spec and system: whole screen, then block by block, then states (REVIEW.md §Passes).
+8. **Design QA after build:** `review` against spec and system: whole screen, then block by block, then states (REVIEW.md §Passes).
 
 Save spec to `design/screens/<name>.md` if the project keeps them; small changes can stay in conversation.

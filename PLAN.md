@@ -2,7 +2,7 @@
 
 One queue of UI work in a coherent order, saved in the project so any session (or any agent) knows what is done and what comes next. Two kinds of plan:
 - `plan`: building UI (new project or new feature set).
-- `review-all`: reviewing an existing UI, screen by screen, block by block.
+- `review all`: reviewing an existing UI, screen by screen, block by block.
 
 `next` does the next item. Neither plan starts work without the user.
 
@@ -63,7 +63,7 @@ Components are not planned up front. Each one is specced (`component`) the first
 
 Inside each screen, the steps follow SCREEN.md, then build in this order: skeleton and grid, then blocks top to bottom in reading order, then states, then window classes (compact, then expanded), then motion last. Motion depends on the final layout; polish before states hides missing states.
 
-**Review (`review-all`):** the same order, items 1 to 5. Shell first, because a fix there propagates. Then top tasks, because problems there cost the most.
+**Review (`review all`):** the same order, items 1 to 5. Shell first, because a fix there propagates. Then top tasks, because problems there cost the most.
 
 **Top tasks.** Take them from `PRODUCT.md` (user, job). Missing or vague: ask once, "Which 1-3 things must users be able to do?", with options inferred from the routes. Usually about ten top tasks matter in a product; for one project's screens, 1-3 is enough to order the queue.
 

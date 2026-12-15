@@ -1,10 +1,10 @@
 # Review screens and components
 
-Check a screen, a block of a screen, or a component against `IDENTITY.md`. Measure against the project's system, not general taste. No `IDENTITY.md`: stop, propose `init` or `extract`. Reviewing the whole app, screen after screen: `review-all` (PLAN.md), which runs this file once per screen.
+Check a screen, a block of a screen, or a component against `IDENTITY.md`. Measure against the project's system, not general taste. No `IDENTITY.md`: stop, propose `start`. Reviewing the whole app, screen after screen: `review all` (PLAN.md), which runs this file once per screen.
 
 ## Steps
 
-0. **Find the target.** Argument can be a path, a name ("checkout", "date picker") or nothing. `review-block` takes a block: `checkout/summary`, a block name alone ("pricing", "hero"), or a path to the block's component.
+0. **Find the target.** Argument can be a path, a name ("checkout", "date picker") or nothing. A block target: `checkout/summary`, a block name alone ("pricing", "hero"), or a path to the block's component.
    - Block: a region of a screen with one job (hero, filters, results, summary, footer), usually a top-level section or component the screen renders. A name alone: search the screens for a section or component with that name; several screens have one: ask which.
    - Name: search screens/components dirs (`app/`, `pages/`, `screens/`, `views/`, `routes/` for screens; `components/`, `ui/` for components) for a matching file or route.
    - Nothing: infer, in this order:
@@ -38,7 +38,7 @@ Experts review in passes: one to learn the whole, one for the details (NN/g). He
 2. **Block by block**, in reading order: top to bottom, then start to end of the line. For each block, crop the screenshot and walk the common checklist for what it renders. Judge each block in context: its space to the neighbors, alignment to the grid, rank compared with the blocks around it. Show blocks as a numbered list first (`1/5 Header · 2/5 Summary…`) so the user sees where you are. Done: every block has a result, even "no findings".
 3. **States and window classes.** Empty, loading, error, long and minimal content, offline; compact and expanded; light and dark; reduced motion. Done: each state seen or listed under "Not checked".
 
-`review-block` runs pass 2 for one block, plus the parts of pass 1 that touch it (its rank and spacing in the screen). Components run pass 2 and the "Components only" list.
+A block target runs pass 2 for that block, plus the parts of pass 1 that touch it (its rank and spacing in the screen). Components run pass 2 and the "Components only" list.
 
 ## Common checklist
 

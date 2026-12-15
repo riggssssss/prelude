@@ -26,7 +26,7 @@ Prelude is a skill for Claude Code (and any agent that reads `SKILL.md`). Run it
 </tr>
 </table>
 
-<sub>Pages from the system PDF that `/prelude document` builds. Halden is a made-up brand; its source is in <a href="examples/halden/content.json">examples/halden</a>.</sub>
+<sub>Pages from the system PDF that `/prelude docs` builds. Halden is a made-up brand; its source is in <a href="examples/halden/content.json">examples/halden</a>.</sub>
 
 ## Install
 
@@ -71,7 +71,9 @@ In a project with `IDENTITY.md`, every session opens with one line, so you know 
 ♩ Prelude · Halden v1.2.0 · plan 3/9 → settings
 ```
 
-It also reminds Claude to read `IDENTITY.md` before touching UI. It adds `+N commits → /prelude update` when the docs fell behind. Outside such projects it says nothing.
+It also reminds Claude to read `IDENTITY.md` before touching UI. It adds `+N commits → /prelude docs` when the docs fell behind. Outside such projects it says nothing.
+
+After each edit to a UI file, a second hook checks only the lines just written. A hand-written color, space, radius, type size or duration gets flagged with the token to use (`24px: not a space token; nearest: var(--space-group) (21px)`), and Claude fixes it on the spot. It skips token files, logos and SVG paths, and is silent when the code is clean. Turn it off with `/prelude change edit-check off`.
 
 ---
 
@@ -99,23 +101,34 @@ Don't use it to polish one screen's style with no system behind it. That's what 
 
 ---
 
-## Lost? `/prelude help`
+## Commands
 
-Shows every command, good practices, the maintenance rhythm, and, inside a project, its status (version, last sync, commits since) with the next command to run.
+Ten, and plain words work too (`/prelude the buttons look different on each screen`).
+
+| Command | What it does |
+|---|---|
+| `/prelude` | the right next thing for this project: set up, continue the plan, or tell you where you stand |
+| `start [express\|complete]` | set up the system: from scratch, or from the UI you already have |
+| `spec <name>` | define a component, pattern or screen before building it |
+| `review [target\|all]` | check a screen, one block of it, a component, or the whole app |
+| `plan` · `next` | an ordered build plan, and "do the next step" in any session |
+| `change <what> [value]` | a phase (`color`), a token (`token radius-control 10`) or a setting (`scroll smooth`) |
+| `docs [pdf]` | bring the docs up to date with the code, and the system PDF |
+| `ref` | images you like and what you like in them |
+| `library` | turn your components into a reusable kit |
+| `figma pull\|push <url>` | sync with Figma |
+
+`/prelude help` shows them with examples, good practices and the project's status. Older names (`init`, `extract`, `component`, `review-screen`, `token`, `config`, `document`, `update`…) still work.
 
 ## Quick start: new project
 
 ```
-/prelude
+/prelude start
 ```
 
-With no arguments, Prelude looks at the project and decides:
+With an existing UI and no `IDENTITY.md`, `start` documents what you have instead (see "Existing project").
 
-- no `IDENTITY.md` and no UI code: `init`;
-- UI code but no `IDENTITY.md`: `extract`;
-- `IDENTITY.md` present: shows the modes and asks.
-
-### The 8 phases of `init`
+### The 8 phases of `start`
 
 Each phase ends with a proposal. It doesn't move on until you approve. At most 3 questions per round.
 
@@ -136,7 +149,7 @@ From phase 2 on it keeps a live preview (`design/doc/system.html`) that grows pa
 
 Every message shows where you are (`Phase 3 of 9 · Color · next: icons`). The product phase is short on purpose: 2-3 rounds, at most 8 questions, mostly options to pick or inferences to confirm, with a clarity meter (`Product 55% clear`). At 80% it offers to move on and fills the rest from the chosen direction. You can say "go on" anytime.
 
-Before starting, `init` asks for a setup level:
+Before starting, `start` asks for a setup level:
 
 | Level | What it asks | Rough time |
 |---|---|---|
@@ -144,11 +157,11 @@ Before starting, `init` asks for a setup level:
 | Normal (recommended) | each phase, only the decisions that change the result | ~25 min |
 | Complete | everything, including advanced settings (smooth scroll, button shape, corner shape, overlays, dark mode) | ~45 min |
 
-Skip the question with `/prelude init express` or `/prelude init complete`. Whatever isn't asked takes the chosen direction's default and is listed in the Settings table of `IDENTITY.md`. Change any of them later with `/prelude config <key> <value>`: Prelude updates tokens, code and docs together. Smooth scrolling (Lenis) is one of those settings: native scroll by default for apps, smooth suggested for portfolios and editorial sites, with reduced motion, overlays, anchors and nested scrollers handled.
+Skip the question with `/prelude start express` or `/prelude start complete`. Whatever isn't asked takes the chosen direction's default and is listed in the Settings table of `IDENTITY.md`. Change any of them later with `/prelude change <key> <value>`: Prelude updates tokens, code and docs together. Smooth scrolling (Lenis) is one of those settings: native scroll by default for apps, smooth suggested for portfolios and editorial sites, with reduced motion, overlays, anchors and nested scrollers handled.
 
 ### Visual references
 
-Drop images into `design/references/` or add them anytime (even before `init`):
+Drop images into `design/references/` or add them anytime (even before `start`):
 
 ```
 /prelude ref add ~/Desktop/linear.png typography "love the tight headlines"
@@ -180,7 +193,7 @@ This phase shapes the result most. Be concrete:
 ## Existing project
 
 ```
-/prelude extract
+/prelude start
 ```
 
 1. Inventories the code: variables, theme, components, motion and hand-written values, with use counts.
@@ -188,7 +201,7 @@ This phase shapes the result most. Be concrete:
 3. Presents a diagnosis: what fits the scale, what's loose, what could be consolidated.
 4. You decide per type: harmonize, document as is, or (rarely) adopt a new scale.
 5. Writes `IDENTITY.md`, the tokens and the `CLAUDE.md` block.
-6. Applies the approved light adjustments in small batches, then moves to `document`.
+6. Applies the approved light adjustments in small batches, then moves to `docs`.
 
 It fits the system to what exists instead of imposing Fibonacci: scales are anchored on your most-used values, nothing moves more than one step or ~15%, and the result should feel tidier, not new.
 
@@ -199,23 +212,25 @@ It fits the system to what exists instead of imposing Fibonacci: scales are anch
 ### Before building
 
 ```
-/prelude component date-picker
-/prelude pattern empty-state
-/prelude screen checkout
+/prelude spec date-picker
+/prelude spec empty-state
+/prelude spec checkout
 ```
 
-| Mode | What it does |
+`spec` works out what you named (a component, a recurring pattern or a screen) and asks if it can't tell.
+
+| Kind | What it does |
 |---|---|
-| `component` | checks whether something similar exists; defines the job, anatomy with tokens, variants, states, edge cases and accessibility; writes its page |
-| `pattern` | defines a recurring problem (forms, errors, empty states...) and its solution with existing components |
-| `screen` | follows the product design process: problem and metric, flow, hierarchy, wireframe, states and a build-ready handoff |
+| component | checks whether something similar exists; defines the job, anatomy with tokens, variants, states, edge cases and accessibility; writes its page |
+| pattern | defines a recurring problem (forms, errors, empty states...) and its solution with existing components |
+| screen | follows the product design process: problem and metric, flow, hierarchy, wireframe, states and a build-ready handoff |
 
 ### After building
 
 ```
-/prelude review-screen src/app/checkout
-/prelude review-component DatePicker        # by name
-/prelude review-screen                      # no target: inferred
+/prelude review src/app/checkout
+/prelude review DatePicker                  # by name
+/prelude review                             # no target: inferred
 ```
 
 Without a target, Prelude infers it: what you just built or talked about, then uncommitted changes, then recent commits. One clear candidate: it tells you which and starts. Several: it asks once with up to 4 options, each with the reason (for example "uncommitted changes"). None: it asks, suggesting the most recently changed.
@@ -234,15 +249,15 @@ Each screen is reviewed in three passes: the whole screen first (hierarchy, one 
 To review one part of a screen:
 
 ```
-/prelude review-block checkout/summary
-/prelude review-block hero                  # a name is enough if only one screen has it
+/prelude review checkout/summary
+/prelude review hero                        # a name is enough if only one screen has it
 ```
 
 ### A plan you can pick up anytime
 
 ```
 /prelude plan          # build: what to make, in order
-/prelude review-all    # review: every screen, block by block
+/prelude review all    # review: every screen, block by block
 /prelude next          # do the next item, then stop (or just say "next")
 ```
 
@@ -267,7 +282,7 @@ The plan lives in the project, and the `CLAUDE.md` block points to it. Open a ne
 
 ### While you're building
 
-No need to invoke it every time. The block it leaves in `CLAUDE.md` tells Claude, in every session on the project, to read `IDENTITY.md`, use only tokens, spec before creating and review with Prelude when done.
+No need to invoke it every time. The block it leaves in `CLAUDE.md` tells Claude, in every session on the project, to read `IDENTITY.md`, use only tokens, spec before creating and review with Prelude when done. The edit hook catches hand-written values as they are typed.
 
 ---
 
@@ -286,10 +301,10 @@ It checks the project is ready (tokens clean, no duplicates), lists what goes in
 ### Tokens
 
 ```
-/prelude token add color-surface-warning
-/prelude token change space-component
-/prelude token rename color-brand color-primary
-/prelude token deprecate radius-xl
+/prelude change token add color-surface-warning
+/prelude change token space-component 21
+/prelude change token rename color-brand color-primary
+/prelude change token deprecate radius-xl
 ```
 
 Before applying anything it justifies the change, checks scale and contrast, and shows you the impact (use count, affected screens) and the version type. Then it updates tokens, docs, CHANGELOG and version.
@@ -297,11 +312,11 @@ Before applying anything it justifies the change, checks scale and contrast, and
 ### Documentation
 
 ```
-/prelude document                       # everything
-/prelude document component button      # one page
-/prelude document pattern forms
-/prelude document guide                 # design/README.md only
-/prelude document pdf                   # regenerate the system PDF
+/prelude docs                       # everything, updated with the code first
+/prelude docs component button      # one page
+/prelude docs pattern forms
+/prelude docs guide                 # design/README.md only
+/prelude docs pdf                   # regenerate the system PDF
 ```
 
 It also produces `design/doc/system.pdf`: a brand-guideline style document (logo construction, typefaces, palette, type scale, spacing, motion, components) to share outside the code.
@@ -313,9 +328,7 @@ Every component or pattern page has two parts:
 
 ### After recent changes
 
-```
-/prelude update
-```
+`/prelude docs` notices when the code moved on since the last sync and starts here:
 
 1. Reads from `IDENTITY.md` which commit the docs were last synced with.
 2. Reviews changes since then with git and looks for gaps: components without a page, pages without a component.
@@ -329,12 +342,12 @@ Every component or pattern page has two parts:
 /prelude figma push https://www.figma.com/design/<file>
 ```
 
-`pull` reads variables, styles and components from a Figma file (alone or as input to `extract`); Figma vs code differences are listed for you to decide. `push` writes tokens as variables (Light/Dark modes), text and effect styles, and optionally the system document, always on a new Figma branch, never touching existing components without your approval. Needs the Figma connector.
+`pull` reads variables, styles and components from a Figma file (alone or as input to `start` on an existing project); Figma vs code differences are listed for you to decide. `push` writes tokens as variables (Light/Dark modes), text and effect styles, and optionally the system document, always on a new Figma branch, never touching existing components without your approval. Needs the Figma connector.
 
 ### Redo part of the system
 
 ```
-/prelude phase color
+/prelude change color
 ```
 
 Phases: `product`, `stack`, `typography`, `color`, `icons`, `spacing`, `grid`, `motion`.
@@ -452,7 +465,7 @@ python3 ~/.claude/skills/prelude/scripts/plan.py next
 ## FAQ
 
 **Do I have to go through all 8 phases at once?**
-No. Stop whenever you like and come back with `/prelude phase <name>`. Whatever was approved stays written.
+No. Stop whenever you like and come back with `/prelude change <name>`. Whatever was approved stays written.
 
 **What if my brand already has a color or typeface?**
 It's treated as a commitment. Prelude builds the rest of the system around it and only measures contrast.
