@@ -66,6 +66,7 @@ A block target runs pass 2 for that block, plus the parts of pass 1 that touch i
 ## Components only
 
 - Every state exists and is distinct: rest, hover, focus, pressed, selected, disabled, error, loading.
+- Touch (TOUCH.md): nothing only on hover; hover styles inside `@media (hover: hover)`; visible pressed state.
 - Focus visible without relying on brand color, 3:1.
 - Works with long text, translated (+30%), 200% zoom.
 - Adapts to container, not only viewport.

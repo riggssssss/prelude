@@ -20,6 +20,8 @@ MARK = "♩"
 MAX_SHOWN = 8
 SKIP_NAME = re.compile(r"(logo|brand|illustration|\.test\.|\.spec\.|tokens?\.)", re.I)
 SKIP_LINE = re.compile(r"<(svg|path|circle|rect|ellipse|polygon|line|g|stop|linearGradient)\b|\bd=\"|@media|@container")
+HOVER = re.compile(r":hover\b")
+HOVER_GATE = re.compile(r"hover\s*:\s*hover|hoverOnlyWhenSupported")
 CAT_WORDS = {
     "color": ("color", "bg", "surface", "text", "border", "fg", "accent"),
     "space": ("space", "gap", "inset", "pad", "margin", "gutter"),
@@ -175,36 +177,51 @@ def main():
         text = f.read()
     only = new_line_numbers(text, payload)
 
-    off, literal = [], []
+    off, literal, hover = [], [], []
+    gated = bool(HOVER_GATE.search(text))
     for i, line in enumerate(text.splitlines(), 1):
         if only is not None and i not in only:
             continue
         if at.is_comment(line) or SKIP_LINE.search(line):
             continue
+        if not gated and HOVER.search(line):
+            hover.append(f"{rel}:{i} `:hover` outside `@media (hover: hover)`")
         for cat, key, raw in at.extract(line, ext):
             if cat not in at.DEFAULT_CATS or key in at.FREE[cat]:
                 continue
             tip, exact = suggest(cat, key, tokens)
             (literal if exact else off).append(f"{rel}:{i} `{raw}`: {tip}")
-    if not off and not literal:
+    if not off and not literal and not hover:
         return
 
-    shown = (off + literal)[:MAX_SHOWN]
-    more = len(off) + len(literal) - len(shown)
-    reason = (
-        "Prelude: the lines you just wrote use hand-written visual values. IDENTITY.md allows tokens only.\n"
-        + "\n".join(f"- {s}" for s in shown)
-        + (f"\n- ...and {more} more" if more else "")
-        + "\nUse the token names (for platforms other than CSS, the same token in its generated file). "
-        "A value not in the system: pick the nearest token by its role, or propose `token add` to the user. "
-        "Deliberate (brand asset, optical correction, platform rule)? Keep it and say why in one line. "
-        "Never edit logos or brand SVGs."
-    )
-    n = len(off) + len(literal)
+    parts, notes = [], []
+    if off or literal:
+        shown = (off + literal)[:MAX_SHOWN]
+        more = len(off) + len(literal) - len(shown)
+        parts.append(
+            "Prelude: the lines you just wrote use hand-written visual values. IDENTITY.md allows tokens only.\n"
+            + "\n".join(f"- {s}" for s in shown)
+            + (f"\n- ...and {more} more" if more else "")
+            + "\nUse the token names (for platforms other than CSS, the same token in its generated file). "
+            "A value not in the system: pick the nearest token by its role, or propose `token add` to the user. "
+            "Deliberate (brand asset, optical correction, platform rule)? Keep it and say why in one line. "
+            "Never edit logos or brand SVGs."
+        )
+        n = len(off) + len(literal)
+        notes.append(f"{n} hand-written value{'s' if n != 1 else ''}")
+    if hover:
+        parts.append(
+            "Prelude: touch has no hover (skill prelude, TOUCH.md).\n"
+            + "\n".join(f"- {s}" for s in hover[:MAX_SHOWN])
+            + "\nWrap hover styles in `@media (hover: hover)` so they don't stick after a tap. "
+            "Anything the hover reveals must also be reachable by tap and keyboard (`:focus-within`), "
+            "and tappable elements need a visible `:active` state."
+        )
+        notes.append(f"{len(hover)} ungated hover")
     print(json.dumps({
         "decision": "block",
-        "reason": reason,
-        "systemMessage": f"{MARK} Prelude: {n} hand-written value{'s' if n != 1 else ''} in {os.path.basename(path)}",
+        "reason": "\n\n".join(parts),
+        "systemMessage": f"{MARK} Prelude: {', '.join(notes)} in {os.path.basename(path)}",
     }, ensure_ascii=False))
 
 

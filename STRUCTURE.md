@@ -50,7 +50,7 @@ Common sources, and the fix:
 | equal emphasis everywhere | rank, then demote |
 | labels repeating what the value says ("Email: name@x.com" under an "Email" heading) | drop the redundant label |
 | permanent help text, hints, badges | show on demand or on error |
-| chrome repeated per item (buttons on every row) | act on selection, on hover, or in a menu |
+| chrome repeated per item (buttons on every row) | act on selection or in a menu; on hover only for pointer devices, with a touch path (TOUCH.md) |
 | decoration with no job | remove; keep one signature moment (STYLES.md) |
 | many accent colors | one accent; semantic colors only for state |
 

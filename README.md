@@ -73,7 +73,7 @@ In a project with `IDENTITY.md`, every session opens with one line, so you know 
 
 It also reminds Claude to read `IDENTITY.md` before touching UI. It adds `+N commits → /prelude docs` when the docs fell behind. Outside such projects it says nothing.
 
-After each edit to a UI file, a second hook checks only the lines just written. A hand-written color, space, radius, type size or duration gets flagged with the token to use (`24px: not a space token; nearest: var(--space-group) (21px)`), and Claude fixes it on the spot. It skips token files, logos and SVG paths, and is silent when the code is clean. Turn it off with `/prelude change edit-check off`.
+After each edit to a UI file, a second hook checks only the lines just written. A hand-written color, space, radius, type size or duration gets flagged with the token to use (`24px: not a space token; nearest: var(--space-group) (21px)`), and Claude fixes it on the spot. It also flags a `:hover` style outside `@media (hover: hover)`, because touch screens have no hover and the style sticks after a tap (TOUCH.md). It skips token files, logos and SVG paths, and is silent when the code is clean. Turn it off with `/prelude change edit-check off`.
 
 ---
 

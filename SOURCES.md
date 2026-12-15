@@ -176,6 +176,17 @@ Tell the user which level backs a value.
 | Reserve bold width with a hidden bold copy | craft | CSS-Tricks, "When you change the font-weight" |
 | Ten stability rules and `check_shift.py` | ours | from the above |
 
+## Touch and hover
+
+| Rule | Level | Source |
+|---|---|---|
+| `hover` and `pointer` media features describe the primary input; touch reports `hover: none` | standard | MDN, `@media (hover)`, `@media (pointer)` |
+| Content shown on hover or focus: dismissible, hoverable, persistent | standard | WCAG 2.2, 1.4.13 Content on Hover or Focus |
+| Touch browsers emulate hover on tap; `:active` on iOS needs a touch listener | standard | Apple, Safari Web Content Guide, "Handling events" |
+| Hover state layers for pointer input; pressed state for touch | standard | Material 3, States |
+| Tailwind v4 applies `hover:` only inside `@media (hover: hover)` | standard | Tailwind CSS v4 upgrade guide |
+| Seven touch rules | ours | from the above |
+
 ## Plans and review order
 
 | Rule | Level | Source |
