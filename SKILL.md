@@ -20,7 +20,7 @@ Eleven commands. Free text works too: `/prelude revisa el checkout` = `review ch
 | `spec <name>` | before building: a component, a pattern (recurring solution) or a screen/flow; kind inferred from the name and code, asked if unclear | COMPONENT.md · PATTERN.md · SCREEN.md |
 | `review [target\|all]` | target inferred if absent. Screen, block (`checkout/summary`, `hero`) or component, by what the target is. `all`: the whole UI as a resumable plan | REVIEW.md · PLAN.md |
 | `plan` · `next` | `plan`: ordered build queue (or shows the open one). `next` (or "next", "sigue", "continue"): do one item, then stop | PLAN.md |
-| `change <what> [value]` | a phase (`color`, `typography`…), a token (`change token radius-control 10`, `change token add <name>`), or a setting (`change scroll smooth`); no argument: list settings and phases | the phase file · TOKENS.md · CONFIG.md |
+| `change <what> [value]` | one value ("the green darker"): fast path, seconds. A phase (`color`, `typography`…), a token (`change token add <name>`), or a setting (`change scroll smooth`); no argument: list settings and phases | TOKENS.md "Fast path" · the phase file · CONFIG.md |
 | `docs [pdf\|component <name>]` | out of sync with code: update docs first; then docs, usage guides, the PDF | UPDATE.md · DOCUMENT.md |
 | `ref add\|find\|list\|board` | visual references: what the user likes in an image, similar finds, moodboard | REFERENCES.md |
 | `library [add <name>\|build\|release]` | turn the project's components into a reusable library | LIBRARY.md |
@@ -34,6 +34,7 @@ Every command except `start`, `help`, `ref` and `learn` needs `IDENTITY.md`. A b
 
 ## Rules
 
+- **Match effort to the request.** One value (darker, lighter, a step bigger): TOKENS.md fast path, one script call, a 2-3 line reply, no approval round (the request is the approval), no phase files, review or PDF. Full process only for new tokens, renames, meaning changes, phases.
 - One phase or plan item at a time: propose, wait for approval, then next. Max 3 questions per round. After each reply, check every question: answered, partly, not. Re-ask only what is missing. Undecided stays "open", never invented.
 - Every number names its rule and evidence level: measured, standard, craft, ours (SOURCES.md, the row for that topic only).
 - Fibonacci = consistency, not magic: one geometric progression (ratio → φ); perceived difference is proportional (Weber-Fechner). Preference for φ itself is NOT proven; never sell it. New projects use exact Fibonacci; existing ones anchor on their own values.

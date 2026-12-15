@@ -324,7 +324,9 @@ It checks the project is ready (tokens clean, no duplicates), lists what goes in
 /prelude change token deprecate radius-xl
 ```
 
-Before applying anything it justifies the change, checks scale and contrast, and shows you the impact (use count, affected screens) and the version type. Then it updates tokens, docs, CHANGELOG and version.
+A one-value change in plain words ("make the green darker") takes seconds: Prelude moves the token one step along its own ramp, checks contrast, rebuilds the token files and logs it, then tells you in two lines. Docs catch up at the next `docs`.
+
+Bigger changes (a new token, a rename, a change of meaning) take the full route: it justifies the change, checks scale and contrast, and shows you the impact (use count, affected screens) and the version type. Then it updates tokens, docs, CHANGELOG and version.
 
 ### Documentation
 
@@ -472,6 +474,9 @@ python3 ~/.claude/skills/prelude/scripts/build_doc.py design/doc/content.json --
 
 # what moves when a toggle, tab or button is operated (needs Playwright)
 python3 ~/.claude/skills/prelude/scripts/check_shift.py http://localhost:5173 --width 390
+
+# one value, in seconds: steps the ramp, checks contrast, rebuilds, logs
+python3 ~/.claude/skills/prelude/scripts/quick_change.py color.action darker
 
 # your habits across your own projects (prints only, stores nothing)
 python3 ~/.claude/skills/prelude/scripts/learn_scan.py ~/work/app ~/work/site
