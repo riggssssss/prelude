@@ -1,0 +1,16 @@
+{
+  "description": "Prelude: at session start, say the design system is active and remind the agent of IDENTITY.md and the open plan. Silent outside projects with IDENTITY.md.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

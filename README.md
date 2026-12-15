@@ -49,6 +49,14 @@ Or as a plain skill:
 git clone https://github.com/riggssssss/prelude ~/.claude/skills/prelude
 ```
 
+As a plain skill, the start-of-session line (below) needs one hook in `~/.claude/settings.json`; the plugin brings it already:
+
+```json
+"hooks": { "SessionStart": [ { "matcher": "", "hooks": [
+  { "type": "command", "command": "python3 \"$HOME/.claude/skills/prelude/hooks/session_start.py\"", "timeout": 5 }
+] } ] }
+```
+
 Other agents: clone it into the agent's skills folder (for example `~/.agents/skills/prelude`). The scripts need Python 3.9+ and nothing else; the PDF uses a local Chrome or Chromium.
 
 Then, inside your project:
@@ -56,6 +64,14 @@ Then, inside your project:
 ```text
 /prelude
 ```
+
+In a project with `IDENTITY.md`, every session opens with one line, so you know the system is on:
+
+```text
+♩ Prelude · Halden v1.2.0 · plan 3/9 → settings
+```
+
+It also reminds Claude to read `IDENTITY.md` before touching UI. It adds `+N commits → /prelude update` when the docs fell behind. Outside such projects it says nothing.
 
 ---
 
