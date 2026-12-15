@@ -219,6 +219,16 @@ No need to invoke it every time. The block it leaves in `CLAUDE.md` tells Claude
 
 ---
 
+## Component library
+
+Once the project's global components are proven, `/prelude library` turns them into a library other projects can use, the way kits like shadcn/ui or Radix Themes work, but with your own system inside:
+
+- **Registry** (open code, shadcn-style): projects copy the source with `npx shadcn add <url>` and own it.
+- **Package**: a versioned npm package (or Swift Package, Compose module, Flutter package) updated by upgrading.
+- **Both**: tokens and primitives as a package, blocks as a registry.
+
+It checks the project is ready (tokens clean, no duplicates), lists what goes in and what stays in the app, then extracts one component at a time with `/prelude library add <name>`: a generalized API, tokens only, one story per variant and state, tests, accessibility checks that fail CI, and a doc page. The app keeps working after each step. Releases follow semver with changesets and deprecations before removals.
+
 ## Maintaining the design system
 
 ### Tokens

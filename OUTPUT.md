@@ -107,6 +107,7 @@ Before creating or changing any UI, read `IDENTITY.md`.
 - New component or screen: spec it first with skill `prelude` (`component` / `screen`). Reuse `design/components/` before creating. Anything used twice becomes a global component (ui/ or patterns/); screens don't style; components have no outer margin.
 - Overlays only through the global Sheet/Dialog/Menu/Toast (presentation per window class in `IDENTITY.md`).
 - After building: review with skill `prelude` (`review-screen` / `review-component`).
+- (Only once a library exists, LIBRARY.md) Import components from <library> first; anything new that repeats goes through `prelude library add`.
 - System changes: `design/CONTRIBUTING.md`, entry in `design/CHANGELOG.md`. After UI changes: skill `prelude` `update`.
 <!-- prelude:end -->
 ```

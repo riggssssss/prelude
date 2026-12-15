@@ -53,7 +53,7 @@ src/
 design/                  docs, references, decisions (Prelude)
 ```
 
-Each `ui/` and `patterns/` folder maps 1:1 to a page in `design/components/` or `design/patterns/`.
+Each `ui/` and `patterns/` folder maps 1:1 to a page in `design/components/` or `design/patterns/`. When they should serve other projects too, `library` (LIBRARY.md) extracts them into a package or registry.
 
 ## 6. Performance
 

@@ -44,6 +44,7 @@ Then one line of status and one suggested next command:
 | Need a value the system lacks | `/prelude token add <name>` |
 | Change, rename or retire a token | `/prelude token change\|rename\|deprecate <name>` |
 | Change part of the system (color, type...) | `/prelude phase <name>` |
+| Share components with other projects (library like shadcn/ui) | `/prelude library`, then `/prelude library add <component>` one by one |
 | Change one setting (smooth scroll, button shape, density, motion preset...) | `/prelude config` to list, `/prelude config <key> <value>` to change |
 | After a batch of changes | `/prelude update` |
 | Docs, usage guides, PDF | `/prelude document` · `document pdf` · `document component <name>` |

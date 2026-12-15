@@ -23,6 +23,7 @@ Goal: a project that looks coherent and professional from day one and stays orde
 | `screen <name>` | before building a screen or flow | [SCREEN.md](SCREEN.md) |
 | `token <add\|change\|rename\|deprecate> <name>` | any token change | [TOKENS.md](TOKENS.md) |
 | `review-screen` / `review-component [path or name]` | after building, or audit; no target: inferred from conversation and git, or asked | [REVIEW.md](REVIEW.md) |
+| `library [add <name>\|build\|release]` | turn the project's components into a reusable library (registry or package) with docs, tests and versions | [LIBRARY.md](LIBRARY.md) |
 | `document` | docs, usage guides and the system PDF | [DOCUMENT.md](DOCUMENT.md) |
 | `update` | after recent changes: rewrite affected docs | [UPDATE.md](UPDATE.md) |
 | `figma pull\|push <url>` | read the system from Figma, or push tokens and styles to a Figma branch | [FIGMA.md](FIGMA.md) |
