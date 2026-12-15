@@ -213,6 +213,42 @@ The review:
 
 It fixes nothing unless you ask.
 
+Each screen is reviewed in three passes: the whole screen first (hierarchy, one primary action, the blur and 5-second tests), then block by block in reading order (header, summary, form…), then states and sizes (empty, error, loading, mobile, desktop, dark). Findings are rated 0-4 by how much they hurt the user and say where to fix them: a token, a component or the screen.
+
+To review one part of a screen:
+
+```
+/prelude review-block checkout/summary
+/prelude review-block hero                  # a name is enough if only one screen has it
+```
+
+### A plan you can pick up anytime
+
+```
+/prelude plan          # build: what to make, in order
+/prelude review-all    # review: every screen, block by block
+/prelude next          # do the next item, then stop (or just say "next")
+```
+
+Both build a queue in a sensible order and save it in `design/plan.json`, with a log in `design/PROGRESS.md`:
+
+1. **Shell** (layout, navigation, header, footer): it appears on every screen, so a fix there fixes them all.
+2. **Main screens**, in the order the user goes through them (entry, main task, confirmation).
+3. **Secondary screens** (settings, profile…).
+4. **System screens and states** (empty, error, 404, offline, login).
+5. **Consistency pass**: the same kind of element side by side across screens, to merge what drifted.
+
+`/prelude next` does one item and stops with a status line:
+
+```
+Review · 3 of 9 done · 5 findings open (1 major)
+Next: Settings, top task 2 → /prelude next
+```
+
+After each screen it asks what to do: fix the serious findings now, fix everything, leave them queued and continue, or stop. A problem repeated on several screens is fixed once at its source. Nothing is marked done without proof (a clean scan and a screenshot after the fix).
+
+The plan lives in the project, and the `CLAUDE.md` block points to it. Open a new session, even without mentioning Prelude, and Claude tells you where you left off and offers to continue. It never starts on its own.
+
 ### While you're building
 
 No need to invoke it every time. The block it leaves in `CLAUDE.md` tells Claude, in every session on the project, to read `IDENTITY.md`, use only tokens, spec before creating and review with Prelude when done.
@@ -387,6 +423,10 @@ python3 ~/.claude/skills/prelude/scripts/collect_icons.py src --root . --out des
 # system document: draft content from tokens, then HTML + PDF
 python3 ~/.claude/skills/prelude/scripts/scaffold_doc.py design/tokens/tokens.json --title MyApp --lang en --out design/doc/content.json
 python3 ~/.claude/skills/prelude/scripts/build_doc.py design/doc/content.json --out design/doc/system.pdf
+
+# the plan: where you are, what's next (run from the project root)
+python3 ~/.claude/skills/prelude/scripts/plan.py status
+python3 ~/.claude/skills/prelude/scripts/plan.py next
 ```
 
 `audit_tokens.py` exits with code 1 when it finds something, so it works in CI or a pre-commit hook.

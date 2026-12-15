@@ -155,6 +155,19 @@ Tell the user which level backs a value.
 | Visibility of system status | standard | Nielsen, 10 usability heuristics |
 | Budget 2-3 rounds, ≤ 8 questions, clarity meter, good enough at 80% | ours | from the above |
 
+## Plans and review order
+
+| Rule | Level | Source |
+|---|---|---|
+| Evaluate in two passes: first learn the flow, then inspect elements; 3-5 independent evaluators; one finds ~35% | standard | NN/g, Moran & Gordon, "How to Conduct a Heuristic Evaluation" (2023); Nielsen & Molich, CHI 1990 |
+| Severity 0-4 from frequency, impact, persistence; one evaluator's ratings unreliable, mean of 3 satisfactory | standard | Nielsen, "Severity Ratings for Usability Problems", NN/g (1994) |
+| Interface inventory: one instance of each pattern, grouped by category, then merge, keep or remove | craft | Frost, *Atomic Design*, ch. 4 (2016) |
+| Components emerge from real screens; pages and parts designed together | craft | Frost, *Atomic Design*, ch. 2-4 |
+| Prioritize by top tasks: ~10 tasks matter most; improving tiny tasks can worsen the whole | craft | McGovern, *Top Tasks* (2018) |
+| Design QA as a final check, separate from ongoing review; compare build against spec, file by severity, verify fixes | craft | HubSpot Product Blog, "Avoid design debt with better design QA" |
+| Long work across sessions: feature list in JSON (less likely overwritten than Markdown), progress file, read state first, one feature at a time, mark passing only after end-to-end testing | craft | Anthropic Engineering, "Effective harnesses for long-running agents" (2025) |
+| Shell first, journey order, fix at the source, one item per step | ours | from the above |
+
 ## Skills consulted
 
 `impeccable` 4.1.1 (product before design, `PRODUCT.md`, roles, evidence-based checks; we write its `PRODUCT.md`) · `writing-for-agents` (mattpocock/skills: structure, exit criteria, disclosed reference) · `caveman` (terse style) · `emil-design-eng`, `apple-design`, `animation-vocabulary` (motion).

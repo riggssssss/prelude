@@ -1,10 +1,11 @@
 # Review screens and components
 
-Check a screen or component against `IDENTITY.md`. Measure against the project's system, not general taste. No `IDENTITY.md`: stop, propose `init` or `extract`.
+Check a screen, a block of a screen, or a component against `IDENTITY.md`. Measure against the project's system, not general taste. No `IDENTITY.md`: stop, propose `init` or `extract`. Reviewing the whole app, screen after screen: `review-all` (PLAN.md), which runs this file once per screen.
 
 ## Steps
 
-0. **Find the target.** Argument can be a path, a name ("checkout", "date picker") or nothing.
+0. **Find the target.** Argument can be a path, a name ("checkout", "date picker") or nothing. `review-block` takes a block: `checkout/summary`, a block name alone ("pricing", "hero"), or a path to the block's component.
+   - Block: a region of a screen with one job (hero, filters, results, summary, footer), usually a top-level section or component the screen renders. A name alone: search the screens for a section or component with that name; several screens have one: ask which.
    - Name: search screens/components dirs (`app/`, `pages/`, `screens/`, `views/`, `routes/` for screens; `components/`, `ui/` for components) for a matching file or route.
    - Nothing: infer, in this order:
      1. the screen or component just built or discussed in this conversation;
@@ -24,9 +25,20 @@ Check a screen or component against `IDENTITY.md`. Measure against the project's
    - Expo / React Native: the iOS or Android commands on the running simulator/emulator.
    - Nothing running: review code only and say so in "Not checked".
    Measure gaps and sizes on the screenshot against tokens; don't eyeball.
-4. **Walk the checklist.** Each item answered with evidence: file:line, measured value, or screenshot. "Fine" without evidence doesn't count.
+4. **Walk the checklist** in the passes below. Each item answered with evidence: file:line, measured value, or screenshot. "Fine" without evidence doesn't count.
 5. **Weigh before reporting.** Some signals are *weak alone*: one off-grid icon gap, one hand-written duration, one extra gray. Report them only in a cluster, or when the same value repeats. A deviation can be deliberate (optical correction, brand moment, a platform rule). If the code or the decision log says so, keep it and don't report it. One finding that matters beats ten nits.
-6. **Report** in format below. A review touches no files. A path alone is not a request to edit. Fix only when asked: then fix in one batch and rescan once.
+6. **Rate** each finding 0-4 (PLAN.md §7) and say where it lives: token, component, pattern or screen. A plan exists: record each with `plan.py finding`.
+7. **Report** in format below. A review touches no files. A path alone is not a request to edit. Fix only when asked: then fix in one batch, at the source (PLAN.md §6), and rescan once. End with the next step: inside a plan, the status footer; outside, the next block or screen worth reviewing.
+
+## Passes
+
+Experts review in passes: one to learn the whole, one for the details (NN/g). Here, three, in this order:
+
+1. **Whole screen.** Full screenshot, both window classes. Blur test, 5-second test, one primary action, hierarchy across blocks, rhythm of space between blocks (STRUCTURE.md §8). Problems here outrank anything inside a block. Done: the screen's ranking matches the spec or `PRODUCT.md` job.
+2. **Block by block**, in reading order: top to bottom, then start to end of the line. For each block, crop the screenshot and walk the common checklist for what it renders. Judge each block in context: its space to the neighbors, alignment to the grid, rank compared with the blocks around it. Show blocks as a numbered list first (`1/5 Header · 2/5 Summary…`) so the user sees where you are. Done: every block has a result, even "no findings".
+3. **States and window classes.** Empty, loading, error, long and minimal content, offline; compact and expanded; light and dark; reduced motion. Done: each state seen or listed under "Not checked".
+
+`review-block` runs pass 2 for one block, plus the parts of pass 1 that touch it (its rank and spacing in the screen). Components run pass 2 and the "Components only" list.
 
 ## Common checklist
 
@@ -62,11 +74,11 @@ Check a screen or component against `IDENTITY.md`. Measure against the project's
 ## Report format (user's language)
 
 ```markdown
-## Review: <screen or component>
-System coherence: <n>/<total>.
+## Review: <screen, block or component>
+System coherence: <n>/<total>. Blocks: <n> reviewed.
 
 ### Failures (break system or accessibility)
-- `path:line`: <issue>. <IDENTITY.md rule>. Fix: <correct token/value>.
+- [3 · Summary] `path:line`: <issue>. <IDENTITY.md rule>. Fix at <token|component|screen>: <correct token/value>.
 ### Deviations (work, but off-system)
 ### Missing token
 - <needed value system lacks>. Proposal: <new token and rule>.

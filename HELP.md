@@ -8,10 +8,12 @@ Check quickly, no deep scan:
 - `IDENTITY.md` exists? Read its header: version, `Synced with:` commit and date, tokens path, open decisions count.
 - Commits since the sync: `git rev-list --count <synced>..HEAD`.
 - `design/doc/system.pdf` exists?
+- `design/plan.json` exists? `python3 <skill>/scripts/plan.py status`, last line only.
 
 Then one line of status and one suggested next command:
 - no `IDENTITY.md`, no UI code → "No system yet: start with `/prelude init` (or `init express`)."
 - no `IDENTITY.md`, UI code → "UI without a documented system: `/prelude extract`."
+- plan with open items → its status footer: "Review · 3 of 9 done… Next: Settings → `/prelude next`."
 - commits since sync > 0 → "N commits since last sync: `/prelude update`."
 - open decisions → "N open decisions in IDENTITY.md: `/prelude phase <name>` to close them."
 - else → "System up to date (vX, synced <date>)."
@@ -35,7 +37,11 @@ Then one line of status and one suggested next command:
 | Before a new component | `/prelude component <name>` |
 | Before a new screen or flow | `/prelude screen <name>` |
 | A problem that repeats (forms, errors, empty states) | `/prelude pattern <name>` |
+| Plan what to build, in order | `/prelude plan` (shell, main screens, secondary, states, consistency) |
 | After building | `/prelude review-screen` · `/prelude review-component` (path, name, or nothing: it infers) |
+| Review one part of a screen | `/prelude review-block checkout/summary` (or just `hero`) |
+| Review the whole app, screen by screen | `/prelude review-all`, then `/prelude next` (or "sigue") each time |
+| Continue where you left off, any session | `/prelude next` |
 
 ### Maintain
 
@@ -78,8 +84,8 @@ Phases: `product` · `stack` · `typography` · `color` · `icons` · `spacing` 
 | Every new piece | `component` / `screen` / `pattern`, then `review-*` |
 | Every feature or sprint | `update` (docs + PDF) |
 | When the product changes direction | `phase product`, then the phases it affects |
-| Before a release | `review-screen` on key screens, `document pdf` |
+| Before a release | `review-all` (or `review-screen` on key screens), `document pdf` |
 
 ### Files it keeps
 
-`PRODUCT.md` (what the product is) · `IDENTITY.md` (the system, read before any UI work) · tokens (path in `IDENTITY.md`) · `design/` (docs, components, patterns, decisions, changelog, PDF) · a short block in `CLAUDE.md`/`AGENTS.md` that keeps every session on the system.
+`PRODUCT.md` (what the product is) · `IDENTITY.md` (the system, read before any UI work) · `design/plan.json` + `design/PROGRESS.md` (the queue and its log, when there is a plan) · tokens (path in `IDENTITY.md`) · `design/` (docs, components, patterns, decisions, changelog, PDF) · a short block in `CLAUDE.md`/`AGENTS.md` that keeps every session on the system.
