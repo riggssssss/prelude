@@ -42,7 +42,7 @@ A block target runs pass 2 for that block, plus the parts of pass 1 that touch i
 
 ## Common checklist
 
-**Type:** every text uses a scale role; no off-scale size; only defined weights; body line height ≥ 1.5; running text 45-75 cpl.
+**Type:** every text uses a scale role; no off-scale size; only defined weights; paragraphs line height ≥ 1.5, single-line UI text next step and no clipping at 1.5; running text 45-75 cpl; operate surfaces: item titles at `ui` size by weight, no landing-size titles inside the app.
 **Color:** tokens only, used by role (no white text on primary if it fails); every new pair measured (`fibo_color.py --contrast a b`); no meaning by color alone; accent scarce.
 **Icons:** one family; size from table per adjacent text; stroke matches weight; platform touch target; icon-only = universal meaning + accessible name.
 **Spacing/shape:** every gap maps to a relationship token (`space-tight`…`space-landmark`, inset, page); no two relationships share a value on one screen; inner < outer by ≥ one level; heading space above ≥ 2× below; components identical across window classes, layout spacing per class; radius by role (same role, same radius); nested near a corner: radius = outer − padding with floor (flared or pinched corners = fail); all buttons one radius, capsule or rounded never mixed at the same size; one corner shape (circular or squircle); edges touching the screen at 0.

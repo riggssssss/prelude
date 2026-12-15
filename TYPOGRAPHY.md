@@ -35,21 +35,29 @@ Neighbor ratio alternates ~1.23 / ~1.31. One step ≈ ×1.27 (√φ).
 Generate, never compute by hand:
 
 ```bash
-python3 scripts/type_scale.py          # mobile / tablet / desktop table
-python3 scripts/type_scale.py --css    # fluid CSS vars with clamp()
+python3 scripts/type_scale.py                    # operate (default)
+python3 scripts/type_scale.py --surface read     # or persuade
+python3 scripts/type_scale.py --css              # fluid CSS vars with clamp()
 ```
 
-Default (medium density), size/line-height px:
+**Pick the surface first**: operate (apps, tools), read (long reading), persuade (landing, portfolio; STYLES.md "Persuade/Experience"). It changes the role table more than any other knob. A product with several (app + marketing site) gets one table per surface, same scale.
 
-| Role | Mobile < 600 | Tablet 600-1199 | Desktop ≥ 1200 |
-|---|---|---|---|
-| caption | 13/21 | 13/21 | 13/21 |
-| label | 13/21 | 16/26 | 16/26 |
-| body | 16/26 | 16/26 | 16/26 |
-| title-3 | 21/26 | 21/26 | 21/26 |
-| title-2 | 26/34 | 26/34 | 26/34 |
-| title-1 | 34/42 | 34/42 | 42/55 |
-| display | 42/55 | 55/68 | 68/89 |
+**Operate** (apps, tools, dashboards; the default), medium density, size/line-height px:
+
+| Role | Use | Mobile < 600 | Tablet 600-1199 | Desktop ≥ 1200 |
+|---|---|---|---|---|
+| caption | metadata, helper text | 13/16 | 13/16 | 13/16 |
+| label | buttons, tabs, field labels | 16/21 | 16/21 | 16/21 |
+| ui | single-line text: list rows, table cells, inputs, menus | 16/21 | 16/21 | 16/21 |
+| body | paragraphs only | 16/26 | 16/26 | 16/26 |
+| title-3 | item and card titles: `ui` size at 600 | 16/21 | 16/21 | 16/21 |
+| title-2 | section titles | 21/26 | 21/26 | 21/26 |
+| title-1 | screen title | 26/34 | 34/42 | 34/42 |
+| display | key figures, empty-state hero | 34/42 | 42/55 | 42/55 |
+
+Why: platform type systems for apps keep sizes close and separate by weight. Apple's item title (`headline`) is the body size in semibold, its largest screen title is 34; Material's `titleMedium` is 16 [standard, Apple HIG; Material 3]. A 21px name in every list row, or a 42px screen title, reads as a web page, not a tool. Hierarchy inside a row comes from weight, color and position; size steps are for the screen's structure.
+
+**Read** (articles, docs) keeps bigger titles and running line height everywhere: caption 13/21, label 13/21 (16/26 from tablet), body 16/26, title-3 21/26, title-2 26/34, title-1 34/42 (42/55 desktop), display 42-68. **Persuade** (landing, portfolio): titles one step stronger, display up to 68/89.
 
 - **Body and small titles never change with screen.** CSS reference pixel is defined by visual angle; phone held closer, device compensates [standard].
 - **Big titles grow with width.** title-1 and display step up per class: width, not legibility (a 68px title wraps to 3 lines at 360px).
@@ -84,8 +92,9 @@ After any change: fix role collisions the script warns about (weight or one more
 ## 4. Line height: next step
 
 [ours, derived from scale]
-- Titles/display: next step (21/26, 26/34, 34/42). Ratio ~1.24 to 1.31.
-- Running text: two steps up (13/21, 16/26). Ratio ~1.6. Meets WCAG 1.4.12 (supports 1.5).
+- Titles, display and single-line UI text (`ui`, `label`, operate `caption`): next step (16/21, 21/26, 26/34). Ratio ~1.23 to 1.31, like Apple's body 17/22 [standard].
+- Running text (paragraphs; read-surface captions): two steps up (13/21, 16/26). Ratio ~1.6. WCAG 1.4.8 (AAA) asks ≥ 1.5 within paragraphs; 1.4.12 (AA) only asks that nothing breaks when the user sets 1.5, so tight UI lines must not clip or overlap at 1.5 [standard].
+- A `ui` or caption line that wraps to 2+ lines in normal use is running text: give it two steps.
 - 4-base grid project: round to nearest 4 (16/24), log it.
 - Light on dark: slightly more line height and tracking, one weight up if face needs it (irradiation).
 

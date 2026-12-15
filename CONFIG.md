@@ -19,6 +19,7 @@ Ask once, before phase 1, in the user's language, with the steps and a rough tim
 | Key | Values | Default | Phase | Asked in |
 |---|---|---|---|---|
 | `density` | low · medium · high | from PRODUCT.md | 1, 5 | all |
+| `type.surface` | operate · read · persuade | from PRODUCT.md (apps: operate) | 2 | never asked, shown in the proposal |
 | `type.base` | 16 web · 17 iOS · 16 Android | platform | 2 | complete |
 | `type.scale` | φ-steps per role | TYPOGRAPHY.md | 2 | normal, complete |
 | `color.hue` | 0-360 | asked | 3 | all |

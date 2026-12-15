@@ -61,7 +61,7 @@ Every command except `start`, `help` and `ref` needs `IDENTITY.md`. A build task
 0. **State.** Find `IDENTITY.md`, `PRODUCT.md`, `DESIGN.md`, `design/`, tokens (JSON, CSS vars, Tailwind theme), brand assets, `design/references/`, framework. UI code and no `IDENTITY.md`: EXTRACT.md instead. Existing brand = commitment. Create `design/references/`, invite images. Done: know what is fixed and where to start.
 1. **Product** PRODUCT-BRIEF.md; STYLES.md "Choosing", then only the chosen direction's section. Done: approved `PRODUCT.md` (user, job, context, platform, density, 6 personality axes, direction, constraints).
 1b. **Stack** STACK.md. No scaffold: ask once; code exists: detect and confirm. Done: `## Stack` in `PRODUCT.md`.
-2. **Typography** TYPOGRAPHY.md. Done: every role has family, size per device from `scripts/type_scale.py`, weight, line height, tracking; body ≥ 16px web, line height ≥ 1.5.
+2. **Typography** TYPOGRAPHY.md. Surface first (operate for apps): `scripts/type_scale.py --surface`. Done: every role has family, size per device, weight, line height, tracking; body ≥ 16px web; paragraphs ≥ 1.5 line height, UI text next step.
 3. **Color** COLOR.md. Done: every role light + dark from `scripts/fibo_color.py`, pairs measured AA, color never the sole signal.
 4. **Icons** ICONS.md. Done: one family or spec, sizes per role, touch target.
 5. **Spacing and shape** SPACING.md §1-2, §5-7; §3 for the platform in use; §6 only the subsection asked. Done: proximity ladder, spacing by context, radius by role, borders, elevation.

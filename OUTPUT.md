@@ -119,7 +119,7 @@ Answer each with evidence (value, calculation, script output). Bare "yes" doesn'
 
 1. Every semantic token in `IDENTITY.md` with role; every primitive has its rule in `$description`.
 2. All text/bg and icon/bg pairs, light and dark, measured with `fibo_color.py --contrast`, AA.
-3. Body ≥ 16px web (or justified exception), line height ≥ 1.5.
+3. Body ≥ 16px web (or justified exception); paragraphs line height ≥ 1.5; type table matches the surface (operate, read, persuade).
 4. No control below platform touch target.
 5. Every gap maps to a ladder token; inner < outer; nested radius = outer − padding; same role, same radius.
 6. No meaning by color alone.

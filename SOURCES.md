@@ -155,6 +155,15 @@ Tell the user which level backs a value.
 | Visibility of system status | standard | Nielsen, 10 usability heuristics |
 | Budget 2-3 rounds, ≤ 8 questions, clarity meter, good enough at 80% | ours | from the above |
 
+## Type for apps
+
+| Rule | Level | Source |
+|---|---|---|
+| iOS text styles: body 17/22, headline 17 semibold, title1 28, large title 34 | standard | Apple HIG, Typography, "Specifications" |
+| Material 3 type scale: body 16/24 and 14/20, title 22, 16, 14; headline 24-32 | standard | m3.material.io, Typography, type scale tokens |
+| Line spacing ≥ 1.5 within paragraphs (AAA); content must survive a user-set 1.5 (AA) | standard | WCAG 2.2, 1.4.8 and 1.4.12 |
+| Operate surfaces: item title = UI size by weight, screen title ≤ 34 | ours | from the above |
+
 ## Plans and review order
 
 | Rule | Level | Source |
